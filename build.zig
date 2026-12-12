@@ -661,11 +661,19 @@ const SRCS_XID = [_][]const u8{
 const SRCS_ARCH_x86_64 = [_][]const u8{
     "src/atomics/backoff/xft_backoff_x86_64.c",
     "src/arch/x86_64/xft_cache_line_size.c",
+    "src/math/sqrt/x86_64/xft_rsqrt.c",
+    "src/math/sqrt/x86_64/xft_drsqrt.c",
+    "src/math/sqrt/x86_64/xft_sqrt.c",
+    "src/math/sqrt/x86_64/xft_dsqrt.c",
 };
 
 const SRCS_ARCH_aarch64 = [_][]const u8{
     "src/atomics/backoff/xft_backoff_aarch64.c",
     "src/arch/aarch64/xft_cache_line_size.c",
+    "src/math/sqrt/aarch64/xft_rsqrt.c",
+    "src/math/sqrt/aarch64/xft_drsqrt.c",
+    "src/math/sqrt/aarch64/xft_sqrt.c",
+    "src/math/sqrt/aarch64/xft_dsqrt.c",
 };
 
 const SRCS_RT_ENTRY_x86_64 = [_][]const u8{

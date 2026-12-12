@@ -12,34 +12,7 @@
 
 #include <xft/math.h>
 
-#if XFT_HAS_512_VEC
-
-__attribute__((__always_inline__, const, __used__))
-inline t_f32	xft_rsqrt(t_f32 number)
-{
-	__asm__("vrsqrt14ss %1, %1, %0" : "=v"(number) : "v"(number));
-	return (number);
-}
-
-#elif XFT_HAS_256_VEC
-
-__attribute__((__always_inline__, const, __used__))
-inline t_f32	xft_rsqrt(t_f32 number)
-{
-	__asm__("vrsqrtss %1, %1, %0" : "=x"(number) : "x"(number));
-	return (number);
-}
-
-#elif defined(__x86_64__)
-
-__attribute__((__always_inline__, const, __used__))
-inline t_f32	xft_rsqrt(t_f32 number)
-{
-	__asm__("rsqrtss %1, %0" : "=x"(number) : "x"(number));
-	return (number);
-}
-
-#else
+#if !defined(__x86_64__) && !defined(__aarch64__)
 
 __attribute__ ((__always_inline__, const, __used__))
 inline t_f32	xft_rsqrt(t_f32 number)
