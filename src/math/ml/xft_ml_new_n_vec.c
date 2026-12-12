@@ -28,5 +28,6 @@ t_result	xft_ml_new_n_vec(t_allocator allocator, t_ml_n_vec *v,
 		return ((t_result){.ok = KO, .err = xft_err_oom});
 	v->count = n;
 	v->elements = buf.mem;
+	v->allocator_given_bytes = buf.size;
 	return ((t_result){.ok = OK});
 }

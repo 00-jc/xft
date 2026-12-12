@@ -27,9 +27,10 @@ t_f32	xft_ml_padded_dot_f32(t_ml_padded_vec vec1, t_ml_padded_vec vec2)
 		|| vec1.count != vec2.count)
 		__builtin_unreachable();
 	dot = xft_vreduce_addf32(xft_vmask_mulf32(p1[cap], p2[cap], tail));
-	dot += xft_ml_dot_f32((t_ml_n_vec){vec1.count - 1, vec1.elements},
-			(t_ml_n_vec){vec2.count - 1, vec2.elements});
-	return (dot);
+	return (dot + xft_ml_dot_f32((t_ml_n_vec){.count = vec1.count - 1,
+			.elements = vec1.elements},
+		(t_ml_n_vec){.count = vec2.count - 1,
+		.elements = vec2.elements}));
 }
 
 t_f64	xft_ml_padded_dot_f64(t_ml_padded_vec vec1, t_ml_padded_vec vec2)
@@ -46,7 +47,8 @@ t_f64	xft_ml_padded_dot_f64(t_ml_padded_vec vec1, t_ml_padded_vec vec2)
 		|| vec1.count != vec2.count)
 		__builtin_unreachable();
 	dot = xft_vreduce_addf64(xft_vmask_mulf64(p1[cap], p2[cap], tail));
-	dot += xft_ml_dot_f64((t_ml_n_vec){vec1.count - 1, vec1.elements},
-			(t_ml_n_vec){vec2.count - 1, vec2.elements});
-	return (dot);
+	return (dot + xft_ml_dot_f64((t_ml_n_vec){.count = vec1.count - 1,
+			.elements = vec1.elements},
+		(t_ml_n_vec){.count = vec2.count - 1,
+		.elements = vec2.elements}));
 }

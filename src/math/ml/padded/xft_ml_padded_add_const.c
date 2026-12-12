@@ -26,8 +26,10 @@ void	xft_ml_padded_add_const_f32(t_ml_padded_vec dst, t_ml_padded_vec vec1,
 	if (ds == nullptr || v1 == nullptr || vec1.count == 0
 		|| dst.count != vec1.count)
 		__builtin_unreachable();
-	xft_ml_add_const_f32((t_ml_n_vec){dst.count - 1, dst.elements},
-		(t_ml_n_vec){vec1.count - 1, vec1.elements}, k);
+	xft_ml_add_const_f32((t_ml_n_vec){.count = dst.count - 1,
+		.elements = dst.elements},
+		(t_ml_n_vec){.count = vec1.count - 1,
+		.elements = vec1.elements}, k);
 	ds[cap] = xft_vmask_addf32(v1[cap], xft_vsplatf32(k), tail);
 }
 
@@ -44,7 +46,9 @@ void	xft_ml_padded_add_const_f64(t_ml_padded_vec dst, t_ml_padded_vec vec1,
 	if (ds == nullptr || v1 == nullptr || vec1.count == 0
 		|| dst.count != vec1.count)
 		__builtin_unreachable();
-	xft_ml_add_const_f64((t_ml_n_vec){dst.count - 1, dst.elements},
-		(t_ml_n_vec){vec1.count - 1, vec1.elements}, k);
+	xft_ml_add_const_f64((t_ml_n_vec){.count = dst.count - 1,
+		.elements = dst.elements},
+		(t_ml_n_vec){.count = vec1.count - 1,
+		.elements = vec1.elements}, k);
 	ds[cap] = xft_vmask_addf64(v1[cap], xft_vsplatf64(k), tail);
 }

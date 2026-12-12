@@ -637,6 +637,7 @@ const SRCS = [_][]const u8{
     "src/math/ml/xft_ml_add_const.c",
     "src/math/ml/xft_ml_cossim.c",
     "src/math/ml/xft_ml_cossim_prenorm.c",
+    "src/math/ml/xft_ml_destroy_vec.c",
     "src/math/ml/xft_ml_dot.c",
     "src/math/ml/xft_ml_libc_array_to_n_vec.c",
     "src/math/ml/xft_ml_mul.c",

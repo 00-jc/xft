@@ -27,6 +27,6 @@ t_result	xft_ml_new_padded_vec(t_allocator allocator, t_ml_padded_vec *v,
 	if (__builtin_expect(buf.mem == nullptr, 0))
 		return ((t_result){.ok = KO, .err = xft_err_oom});
 	*v = (t_ml_padded_vec){.count = n, .padding = count - n,
-		.elements = buf.mem};
+		.elements = buf.mem, .allocator_given_bytes = buf.size};
 	return ((t_result){.ok = OK});
 }
