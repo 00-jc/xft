@@ -161,6 +161,16 @@ t_u8			xft_vreduce_or(t_nvec vec)\
 					__attribute__((const));
 t_u8			xft_vreduce_xor(t_nvec vec)\
 					__attribute__((const));
+t_nvec			xft_vmask_add(t_nvec a, t_nvec b, t_nmask mask)\
+					__attribute__((const));
+t_nvec			xft_vmask_mul(t_nvec a, t_nvec b, t_nmask mask)\
+					__attribute__((const));
+t_nvec			xft_vmask_or(t_nvec a, t_nvec b, t_nmask mask)\
+					__attribute__((const));
+t_nvec			xft_vmask_and(t_nvec a, t_nvec b, t_nmask mask)\
+					__attribute__((const));
+t_nvec			xft_vmask_xor(t_nvec a, t_nvec b, t_nmask mask)\
+					__attribute__((const));
 
 t_nvec16		xft_vsplat16(t_u16 b)\
 					__attribute__((const));
@@ -190,6 +200,16 @@ t_u16			xft_vreduce_and16(t_nvec16 vec)\
 t_u16			xft_vreduce_or16(t_nvec16 vec)\
 					__attribute__((const));
 t_u16			xft_vreduce_xor16(t_nvec16 vec)\
+					__attribute__((const));
+t_nvec16		xft_vmask_add16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)\
+					__attribute__((const));
+t_nvec16		xft_vmask_mul16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)\
+					__attribute__((const));
+t_nvec16		xft_vmask_or16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)\
+					__attribute__((const));
+t_nvec16		xft_vmask_and16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)\
+					__attribute__((const));
+t_nvec16		xft_vmask_xor16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)\
 					__attribute__((const));
 
 t_nvec32		xft_vsplat32(t_u32 b)\
@@ -221,6 +241,16 @@ t_u32			xft_vreduce_or32(t_nvec32 vec)\
 					__attribute__((const));
 t_u32			xft_vreduce_xor32(t_nvec32 vec)\
 					__attribute__((const));
+t_nvec32		xft_vmask_add32(t_nvec32 a, t_nvec32 b, t_nmask32 mask)\
+					__attribute__((const));
+t_nvec32		xft_vmask_mul32(t_nvec32 a, t_nvec32 b, t_nmask32 mask)\
+					__attribute__((const));
+t_nvec32		xft_vmask_or32(t_nvec32 a, t_nvec32 b, t_nmask32 mask)\
+					__attribute__((const));
+t_nvec32		xft_vmask_and32(t_nvec32 a, t_nvec32 b, t_nmask32 mask)\
+					__attribute__((const));
+t_nvec32		xft_vmask_xor32(t_nvec32 a, t_nvec32 b, t_nmask32 mask)\
+					__attribute__((const));
 
 t_nvec64		xft_vsplat64(t_u64 b)\
 					__attribute__((const));
@@ -251,6 +281,16 @@ t_u64			xft_vreduce_or64(t_nvec64 vec)\
 					__attribute__((const));
 t_u64			xft_vreduce_xor64(t_nvec64 vec)\
 					__attribute__((const));
+t_nvec64		xft_vmask_add64(t_nvec64 a, t_nvec64 b, t_nmask64 mask)\
+					__attribute__((const));
+t_nvec64		xft_vmask_mul64(t_nvec64 a, t_nvec64 b, t_nmask64 mask)\
+					__attribute__((const));
+t_nvec64		xft_vmask_or64(t_nvec64 a, t_nvec64 b, t_nmask64 mask)\
+					__attribute__((const));
+t_nvec64		xft_vmask_and64(t_nvec64 a, t_nvec64 b, t_nmask64 mask)\
+					__attribute__((const));
+t_nvec64		xft_vmask_xor64(t_nvec64 a, t_nvec64 b, t_nmask64 mask)\
+					__attribute__((const));
 
 t_nvecf32		xft_vsplatf32(t_f32 b)\
 					__attribute__((const));
@@ -273,6 +313,18 @@ t_f32			xft_vreduce_minf32(t_nvecf32 vec)\
 					__attribute__((const));
 t_f32			xft_vreduce_maxf32(t_nvecf32 vec)\
 					__attribute__((const));
+t_nvecf32		xft_vmask_addf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)\
+					__attribute__((const));
+t_nvecf32		xft_vmask_mulf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)\
+					__attribute__((const));
+t_nvecf32		xft_vmask_divf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)\
+					__attribute__((const));
+t_nvecf32		xft_vmask_orf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)\
+					__attribute__((const));
+t_nvecf32		xft_vmask_andf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)\
+					__attribute__((const));
+t_nvecf32		xft_vmask_xorf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)\
+					__attribute__((const));
 
 t_nvecf64		xft_vsplatf64(t_f64 b)\
 					__attribute__((const));
@@ -294,6 +346,18 @@ t_f64			xft_vreduce_mulf64(t_nvecf64 vec)\
 t_f64			xft_vreduce_minf64(t_nvecf64 vec)\
 					__attribute__((const));
 t_f64			xft_vreduce_maxf64(t_nvecf64 vec)\
+					__attribute__((const));
+t_nvecf64		xft_vmask_addf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)\
+					__attribute__((const));
+t_nvecf64		xft_vmask_mulf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)\
+					__attribute__((const));
+t_nvecf64		xft_vmask_divf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)\
+					__attribute__((const));
+t_nvecf64		xft_vmask_orf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)\
+					__attribute__((const));
+t_nvecf64		xft_vmask_andf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)\
+					__attribute__((const));
+t_nvecf64		xft_vmask_xorf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)\
 					__attribute__((const));
 
 #endif

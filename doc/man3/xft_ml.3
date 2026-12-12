@@ -1,0 +1,520 @@
+.Dd December 12, 2026
+.Dt XFT_ML 3
+.Os xft
+.Sh NAME
+.Nm xft_ml_new_n_vec ,
+.Nm xft_ml_new_padded_vec ,
+.Nm xft_ml_libc_array_to_n_vec ,
+.Nm xft_ml_add_f32 ,
+.Nm xft_ml_add_f64 ,
+.Nm xft_ml_mul_f32 ,
+.Nm xft_ml_mul_f64 ,
+.Nm xft_ml_add_const_f32 ,
+.Nm xft_ml_add_const_f64 ,
+.Nm xft_ml_mul_const_f32 ,
+.Nm xft_ml_mul_const_f64 ,
+.Nm xft_ml_norm_f32 ,
+.Nm xft_ml_norm_f64 ,
+.Nm xft_ml_normalize_f32 ,
+.Nm xft_ml_normalize_f64 ,
+.Nm xft_ml_dot_f32 ,
+.Nm xft_ml_dot_f64 ,
+.Nm xft_ml_cossim_f32 ,
+.Nm xft_ml_cossim_f64 ,
+.Nm xft_ml_cossim_prenorm_f32 ,
+.Nm xft_ml_cossim_prenorm_f64 ,
+.Nm xft_ml_padded_add_f32 ,
+.Nm xft_ml_padded_add_f64 ,
+.Nm xft_ml_padded_mul_f32 ,
+.Nm xft_ml_padded_mul_f64 ,
+.Nm xft_ml_padded_add_const_f32 ,
+.Nm xft_ml_padded_add_const_f64 ,
+.Nm xft_ml_padded_mul_const_f32 ,
+.Nm xft_ml_padded_mul_const_f64 ,
+.Nm xft_ml_padded_norm_f32 ,
+.Nm xft_ml_padded_norm_f64 ,
+.Nm xft_ml_padded_normalize_f32 ,
+.Nm xft_ml_padded_normalize_f64 ,
+.Nm xft_ml_padded_dot_f32 ,
+.Nm xft_ml_padded_dot_f64 ,
+.Nm xft_ml_padded_cossim_f32 ,
+.Nm xft_ml_padded_cossim_f64 ,
+.Nm xft_ml_padded_cossim_prenorm_f32 ,
+.Nm xft_ml_padded_cossim_prenorm_f64
+.Nd SIMD floating-point vector arithmetic
+.Sh SYNOPSIS
+.In xft/ml.h
+.Ft t_result
+.Fn xft_ml_new_n_vec "t_allocator allocator" "t_ml_n_vec *v" "t_size n" "t_size elem_size"
+.Ft t_result
+.Fn xft_ml_new_padded_vec "t_allocator allocator" "t_ml_padded_vec *v" "t_size n" "t_size elem_size"
+.Ft t_result
+.Fn xft_ml_libc_array_to_n_vec "t_allocator allocator" "t_ml_n_vec *v" "t_buffer array" "t_size elem_size"
+.Ft void
+.Fn xft_ml_add_f32 "t_ml_n_vec dst" "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft void
+.Fn xft_ml_add_f64 "t_ml_n_vec dst" "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft void
+.Fn xft_ml_mul_f32 "t_ml_n_vec dst" "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft void
+.Fn xft_ml_mul_f64 "t_ml_n_vec dst" "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft void
+.Fn xft_ml_add_const_f32 "t_ml_n_vec dst" "t_ml_n_vec vec1" "t_f32 k"
+.Ft void
+.Fn xft_ml_add_const_f64 "t_ml_n_vec dst" "t_ml_n_vec vec1" "t_f64 k"
+.Ft void
+.Fn xft_ml_mul_const_f32 "t_ml_n_vec dst" "t_ml_n_vec vec1" "t_f32 k"
+.Ft void
+.Fn xft_ml_mul_const_f64 "t_ml_n_vec dst" "t_ml_n_vec vec1" "t_f64 k"
+.Ft t_f32
+.Fn xft_ml_norm_f32 "t_ml_n_vec vec"
+.Ft t_f64
+.Fn xft_ml_norm_f64 "t_ml_n_vec vec"
+.Ft void
+.Fn xft_ml_normalize_f32 "t_ml_n_vec dst" "t_ml_n_vec vec"
+.Ft void
+.Fn xft_ml_normalize_f64 "t_ml_n_vec dst" "t_ml_n_vec vec"
+.Ft t_f32
+.Fn xft_ml_dot_f32 "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft t_f64
+.Fn xft_ml_dot_f64 "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft t_f32
+.Fn xft_ml_cossim_f32 "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft t_f64
+.Fn xft_ml_cossim_f64 "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft t_f32
+.Fn xft_ml_cossim_prenorm_f32 "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft t_f64
+.Fn xft_ml_cossim_prenorm_f64 "t_ml_n_vec vec1" "t_ml_n_vec vec2"
+.Ft void
+.Fn xft_ml_padded_add_f32 "t_ml_padded_vec dst" "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Ft void
+.Fn xft_ml_padded_add_f64 "t_ml_padded_vec dst" "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Ft void
+.Fn xft_ml_padded_mul_f32 "t_ml_padded_vec dst" "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Ft void
+.Fn xft_ml_padded_mul_f64 "t_ml_padded_vec dst" "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Ft void
+.Fn xft_ml_padded_add_const_f32 "t_ml_padded_vec dst" "t_ml_padded_vec vec1" "t_f32 k"
+.Ft void
+.Fn xft_ml_padded_add_const_f64 "t_ml_padded_vec dst" "t_ml_padded_vec vec1" "t_f64 k"
+.Ft void
+.Fn xft_ml_padded_mul_const_f32 "t_ml_padded_vec dst" "t_ml_padded_vec vec1" "t_f32 k"
+.Ft void
+.Fn xft_ml_padded_mul_const_f64 "t_ml_padded_vec dst" "t_ml_padded_vec vec1" "t_f64 k"
+.Ft t_f32
+.Fn xft_ml_padded_norm_f32 "t_ml_padded_vec vec"
+.Ft t_f64
+.Fn xft_ml_padded_norm_f64 "t_ml_padded_vec vec"
+.Ft void
+.Fn xft_ml_padded_normalize_f32 "t_ml_padded_vec dst" "t_ml_padded_vec vec"
+.Ft void
+.Fn xft_ml_padded_normalize_f64 "t_ml_padded_vec dst" "t_ml_padded_vec vec"
+.Ft t_f32
+.Fn xft_ml_padded_dot_f32 "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Ft t_f64
+.Fn xft_ml_padded_dot_f64 "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Ft t_f32
+.Fn xft_ml_padded_cossim_f32 "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Ft t_f64
+.Fn xft_ml_padded_cossim_f64 "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Ft t_f32
+.Fn xft_ml_padded_cossim_prenorm_f32 "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Ft t_f64
+.Fn xft_ml_padded_cossim_prenorm_f64 "t_ml_padded_vec vec1" "t_ml_padded_vec vec2"
+.Sh DESCRIPTION
+.In xft/ml.h
+provides element-wise arithmetic, dot products, norms and cosine similarity
+over dense arrays of
+.Vt t_f32
+or
+.Vt t_f64 .
+The loops run over native-width vectors, as selected by
+.Dv XFT_NVEC_SIZE
+in
+.Xr xft_bmi 3 ,
+four vectors per iteration.
+A
+.Em lane
+below is one element of a native vector; a native vector holds
+.Dv XFT_NVEC_SIZE
+/
+.Fa elem_size
+lanes.
+.Pp
+The header declares two vector descriptors, passed by value:
+.Bd -literal -offset indent
+typedef struct s_ml_n_vec {
+	t_size	count;
+	t_any	elements;
+} t_ml_n_vec;
+
+typedef struct s_ml_padded_vec {
+	t_size	count;
+	t_size	padding;
+	t_any	elements;
+} t_ml_padded_vec;
+.Ed
+.Pp
+.Fa count
+is the number of elements and
+.Fa elements
+points at them.
+A
+.Vt t_ml_n_vec
+covers whole native vectors only.
+A
+.Vt t_ml_padded_vec
+holds
+.Fa count
+live elements followed by
+.Fa padding
+unused ones, so that
+.Fa count
++
+.Fa padding
+fills a whole number of native vectors.
+.Fa elements
+must be aligned to
+.Dv XFT_NVEC_SIZE
+in both cases.
+.Pp
+The
+.Ql _f32
+and
+.Ql _f64
+suffixes name the element type every operand must hold.
+.Ss Allocation
+.Fn xft_ml_new_n_vec
+allocates
+.Fa n
+*
+.Fa elem_size
+bytes from
+.Fa allocator ,
+aligned to
+.Dv __GCC_CONSTRUCTIVE_SIZE ,
+and stores
+.Fa n
+and the memory in
+.Fa *v .
+.Fa n
+must be a multiple of
+.Dv __GCC_CONSTRUCTIVE_SIZE ;
+any other value fails with
+.Dv xft_err_inval
+before allocating.
+.Pp
+.Fn xft_ml_new_padded_vec
+rounds
+.Fa n
+up to a multiple of
+.Ql sizeof(t_nvec)
+/
+.Fa elem_size ,
+allocates that many elements aligned to
+.Dv __GCC_CONSTRUCTIVE_SIZE ,
+and fills
+.Fa *v
+with
+.Fa count
+set to
+.Fa n
+and
+.Fa padding
+set to the number of elements added by the rounding.
+Any
+.Fa n
+is accepted.
+.Pp
+Neither function initialises the elements.
+There is no matching release function: the caller frees
+.Fa elements
+through the same allocator, with a size of
+.Fa count
+*
+.Fa elem_size
+for a
+.Vt t_ml_n_vec
+and
+.Po Fa count
++
+.Fa padding Pc
+*
+.Fa elem_size
+for a
+.Vt t_ml_padded_vec .
+.Pp
+.Fn xft_ml_libc_array_to_n_vec
+is declared only when
+.Dv XFT_REQUIRE_LIBC
+is defined.
+It allocates a
+.Vt t_ml_n_vec
+of
+.Fa array.size
+/
+.Fa elem_size
+elements with
+.Fn xft_ml_new_n_vec ,
+copies
+.Fa array.size
+bytes from
+.Fa array.mem
+into it, and releases
+.Fa array.mem
+with the C library
+.Fn free .
+.Fa array.mem
+must come from
+.Fn malloc
+or a related C library allocator.
+On failure
+.Fa array
+is left untouched.
+.Ss Element-wise operations
+.Fn xft_ml_add_f32 ,
+.Fn xft_ml_add_f64 ,
+.Fn xft_ml_mul_f32
+and
+.Fn xft_ml_mul_f64
+store
+.Fa vec1
++
+.Fa vec2
+or
+.Fa vec1
+*
+.Fa vec2 ,
+element by element, in
+.Fa dst .
+.Fn xft_ml_add_const_f32 ,
+.Fn xft_ml_add_const_f64 ,
+.Fn xft_ml_mul_const_f32
+and
+.Fn xft_ml_mul_const_f64
+add
+.Fa k
+to, or multiply by
+.Fa k ,
+every element of
+.Fa vec1
+and store the result in
+.Fa dst .
+.Pp
+.Fa dst
+and every source must have the same
+.Fa count .
+.Fa dst
+must not overlap a source: the element pointers are
+.Ql restrict .
+.Ss Reductions
+.Fn xft_ml_dot_f32
+and
+.Fn xft_ml_dot_f64
+return the dot product of
+.Fa vec1
+and
+.Fa vec2 ,
+which must have the same
+.Fa count .
+The products are summed into four vector accumulators, which are added
+together and reduced to a scalar with
+.Fn xft_vreduce_addf32
+or
+.Fn xft_vreduce_addf64 .
+.Pp
+.Fn xft_ml_norm_f32
+and
+.Fn xft_ml_norm_f64
+return the Euclidean norm of
+.Fa vec ,
+the
+.Fn xft_sqrt
+or
+.Fn xft_dsqrt
+of its dot product with itself.
+.Pp
+.Fn xft_ml_normalize_f32
+and
+.Fn xft_ml_normalize_f64
+store
+.Fa vec
+scaled by
+.Fn xft_rsqrt
+or
+.Fn xft_drsqrt
+of its dot product with itself in
+.Fa dst ,
+a unit vector in the direction of
+.Fa vec .
+.Ss Cosine similarity
+.Fn xft_ml_cossim_f32
+and
+.Fn xft_ml_cossim_f64
+return
+.Ql dot(a, b) * rsqrt(dot(a, a) * dot(b, b)) ,
+the cosine of the angle between
+.Fa vec1
+and
+.Fa vec2 ,
+using
+.Fn xft_rsqrt
+or
+.Fn xft_drsqrt .
+.Pp
+.Fn xft_ml_cossim_prenorm_f32
+and
+.Fn xft_ml_cossim_prenorm_f64
+return the dot product alone.
+They give the cosine similarity of vectors already passed through
+.Fn xft_ml_normalize_f32
+or
+.Fn xft_ml_normalize_f64 ,
+at a third of the work.
+.Ss Padded vectors
+The
+.Fn xft_ml_padded_*
+functions perform the same operations on
+.Vt t_ml_padded_vec
+operands.
+Each one runs the matching
+.Vt t_ml_n_vec
+function over every native vector but the last, then handles the last
+native vector with a masked operation from
+.Xr xft_bmi 3
+whose mask selects the
+.Fa count
+live lanes.
+The mask is built from the
+.Fa padding
+of
+.Fa vec1 ,
+so every operand must have the same
+.Fa count
+and
+.Fa padding ,
+and
+.Fa count
+must be at least 1.
+.Pp
+The element-wise padded functions write zero into the padding lanes of
+.Fa dst .
+The padded reductions multiply the padding lanes to zero before summing, so
+whatever the padding of the sources holds does not reach the result.
+.Pp
+.Fn xft_ml_padded_norm_* ,
+.Fn xft_ml_padded_normalize_* ,
+.Fn xft_ml_padded_cossim_*
+and
+.Fn xft_ml_padded_cossim_prenorm_*
+are built on
+.Fn xft_ml_padded_dot_*
+and
+.Fn xft_ml_padded_mul_const_*
+in the same way as their unpadded counterparts.
+.Sh RETURN VALUES
+.Fn xft_ml_new_n_vec ,
+.Fn xft_ml_new_padded_vec
+and
+.Fn xft_ml_libc_array_to_n_vec
+return a
+.Vt t_result
+with
+.Fa ok
+set to
+.Dv OK
+on success.
+On failure
+.Fa ok
+is
+.Dv KO ,
+.Fa *v
+is left untouched, and
+.Fa err
+is
+.Dv xft_err_oom
+when the allocator returns no memory, or
+.Dv xft_err_inval
+when
+.Fn xft_ml_new_n_vec
+or
+.Fn xft_ml_libc_array_to_n_vec
+is given an element count that is not a multiple of
+.Dv __GCC_CONSTRUCTIVE_SIZE .
+.Pp
+The dot, norm and cosine functions return the value described above.
+The element-wise and normalize functions return nothing.
+.Sh EXAMPLES
+.Bd -literal -offset indent
+#include <xft/xft.h>
+
+static const t_f32	g_bat[5] = {1, 1, 0, 2, 1};
+static const t_f32	g_bird[5] = {0, 1, 0, 2, 1};
+
+__attribute__((__nonnull__(1), __noreturn__))
+void	xft_main(const t_any *const __restrict__ sp)
+{
+	t_gpa			gpa;
+	t_allocator		a;
+	t_ml_padded_vec	bat;
+	t_ml_padded_vec	bird;
+	t_f32			sim;
+
+	(void)sp;
+	if (xft_new_gpa(&gpa).ok == KO)
+		xft_exit_process(1);
+	a = xft_gpa_allocator(&gpa);
+	if (xft_ml_new_padded_vec(a, &bat, 5, sizeof(t_f32)).ok == KO)
+		xft_exit_process(1);
+	if (xft_ml_new_padded_vec(a, &bird, 5, sizeof(t_f32)).ok == KO)
+		xft_exit_process(1);
+	xft_memcpy(bat.elements, g_bat, sizeof(g_bat));
+	xft_memcpy(bird.elements, g_bird, sizeof(g_bird));
+	sim = xft_ml_padded_cossim_f32(bat, bird);
+	xft_gpa_destroy(&gpa);
+	xft_exit_process(sim < 0.5f);
+}
+.Ed
+.Sh SEE ALSO
+.Xr xft_alloc 3 ,
+.Xr xft_bmi 3 ,
+.Xr xft_math 3 ,
+.Xr xft 7
+.Sh CAVEATS
+None of the arithmetic functions check their arguments.
+A null
+.Fa elements ,
+operands of different
+.Fa count ,
+or a padded operand with a
+.Fa count
+of 0 reach
+.Fn __builtin_unreachable
+and the behaviour is undefined.
+.Pp
+The
+.Vt t_ml_n_vec
+functions process
+.Fa count
+/ lanes whole native vectors and ignore any trailing partial one.
+Vectors from
+.Fn xft_ml_new_n_vec
+always have a
+.Fa count
+that is a multiple of the lane count; a hand-built
+.Vt t_ml_n_vec
+must keep to that as well.
+.Pp
+.Fn xft_rsqrt
+is an approximation with roughly 12 bits of precision on x86_64, so the
+.Ql _f32
+normalize and cosine functions carry that error.
+See
+.Xr xft_math 3 .
+.Pp
+The normalize and cosine functions scale by the reciprocal norm without
+checking it, so a zero vector has no meaningful result.
+.Pp
+The dot products sum in a different order than a sequential loop, so their
+results can differ from one in the last bits.

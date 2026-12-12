@@ -124,6 +124,7 @@ xft_main(const t_any *__restrict__ const sp)
 | `xft/indexmap.h` | Open-addressing hash map from byte keys to indices |
 | `xft/io.h` | Readers and writers over files, memory and vectors; standard handles, file information, file mapping |
 | `xft/math.h` | Math functions |
+| `xft/ml.h` | SIMD `f32` and `f64` vector arithmetic, dot products, norms and cosine similarity |
 | `xft/mem.h` | `memcpy`, `memmove`, `memset`, `memchr`, `memcmp`, and friends |
 | `xft/os.h` | CPU count and other operating system queries |
 | `xft/rng.h` | xoshiro256\*\* |

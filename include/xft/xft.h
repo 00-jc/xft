@@ -19,6 +19,7 @@
 # include <xft/mem.h>
 # include <xft/hash.h>
 # include <xft/math.h>
+# include <xft/ml.h>
 # include <xft/ctype.h>
 # include <xft/io.h>
 # include <xft/files.h>

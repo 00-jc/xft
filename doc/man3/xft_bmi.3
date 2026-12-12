@@ -1,4 +1,4 @@
-.Dd November 2, 2026
+.Dd December 12, 2026
 .Dt XFT_BMI 3
 .Os xft
 .Sh NAME
@@ -214,6 +214,21 @@ lanes.
 and
 .Vt t_nvec64a
 are the aligned forms.
+.It Vt t_nvecf32 , t_nvecf64
+unaligned vectors of
+.Dv XFT_NVEC_SIZE
+bytes with
+.Vt t_f32
+or
+.Vt t_f64
+lanes, masked with
+.Vt t_nmask32
+and
+.Vt t_nmask64 .
+.Vt t_nvecf32a
+and
+.Vt t_nvecf64a
+are the aligned forms.
 .It Vt t_nmask16 , t_nmask32 , t_nmask64
 the mask of the matching lane width, one bit per lane:
 .Vt t_u32a ,
@@ -248,10 +263,19 @@ in 16, 32 and 64 and
 .Ar S
 in 128, 256 and 512, for example
 .Vt t_vu32_256 ;
-the
+.Vt t_vf32_ Ns Ar S
+and
+.Vt t_vf64_ Ns Ar S
+are the
+.Vt t_f32
+and
+.Vt t_f64
+forms, for example
+.Vt t_vf64_128 .
+The
 .Vt a
 suffix
-.Pq Vt t_vu32_256a
+.Pq Vt t_vu32_256a , t_vf32_256a
 gives the form aligned to its size.
 All vector types are
 .Ql may_alias .
@@ -487,7 +511,7 @@ The following functions are used by
 and
 .Xr xft_indexmap 3 .
 They are declared in the private header
-.Pa src/internal/xft_p_asm.h ,
+.Pa src/internal/xft/xft_p_asm.h ,
 which is not installed.
 Each has a 128-, 256- and 512-bit form
 .Pf ( Fn xft_vsplat128
@@ -588,7 +612,7 @@ for example
 with
 .Va S
 one of 128, 256 or 512 and are declared in the private header
-.Pa src/internal/xft_p_asm.h
+.Pa src/internal/xft/xft_p_asm.h
 under the matching
 .Dv XFT_HAS_*_VEC .
 .Pp
@@ -682,6 +706,108 @@ When none of
 and
 .Dv XFT_HAS_512_VEC
 is set, the native-width forms are a plain lane loop.
+.Ss Masked arithmetic
+.In xft/bmi.h
+declares masked element-wise operations at the native width:
+.Fn xft_vmask_add ,
+.Fn xft_vmask_mul ,
+.Fn xft_vmask_or ,
+.Fn xft_vmask_and
+and
+.Fn xft_vmask_xor
+on
+.Vt t_nvec
+and
+.Vt t_nmask ;
+the same five with a 16, 32 or 64 suffix, as in
+.Fn xft_vmask_add32 ,
+on
+.Vt t_nvec<W>
+and
+.Vt t_nmask<W> ;
+and the same five plus
+.Fn xft_vmask_div
+with an
+.Ql f32
+or
+.Ql f64
+suffix, as in
+.Fn xft_vmask_divf64 ,
+on
+.Vt t_nvecf32
+with
+.Vt t_nmask32
+and
+.Vt t_nvecf64
+with
+.Vt t_nmask64 .
+Each takes two vectors and a mask and returns a vector of the same type:
+.Bd -literal -offset indent
+t_nvec32	xft_vmask_add32(t_nvec32 a, t_nvec32 b, t_nmask32 mask);
+t_nvecf32	xft_vmask_divf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask);
+.Ed
+.Pp
+Lane
+.Va i
+of the result is lane
+.Va i
+of
+.Fa a
+combined with lane
+.Va i
+of
+.Fa b
+if bit
+.Va i
+of
+.Fa mask
+is set, and zero otherwise.
+Integer lanes are unsigned and wrap on overflow.
+.Fn xft_vmask_or* ,
+.Fn xft_vmask_and*
+and
+.Fn xft_vmask_xor*
+on floating-point lanes operate on the bit patterns.
+Division exists only for floating-point lanes.
+.Pp
+The sized forms are
+.Fn xft_vmask_<op><S>
+for byte lanes and
+.Fn xft_vmask_<op><S>_<W>
+for the others, with
+.Va W
+one of 16, 32, 64,
+.Ql f32
+or
+.Ql f64 ,
+for example
+.Fn xft_vmask_add256
+and
+.Fn xft_vmask_div512_f32 .
+They take a pair of the matching
+.Vt t_vu*
+or
+.Vt t_vf*
+vectors and a mask with one bit per lane, and are declared in the private header
+.Pa src/internal/xft/xft_p_asm.h
+under the matching
+.Dv XFT_HAS_*_VEC .
+The native-width forms call the sized form of the selected width.
+.Pp
+With
+.Dv XFT_HAS_512_VEC
+every width selects between the result and zero with an AVX-512 lane select
+builtin
+.Pq Fn __builtin_ia32_selectb_256 , Fn __builtin_ia32_selectps_512 No and so on .
+Without it, the operation runs on every lane and the result is then ANDed
+with a lane mask: the mask integer is reinterpreted as a
+.Vt bool
+ext-vector, widened with
+.Fn __builtin_convertvector
+and negated so that each selected lane is all ones.
+When no
+.Dv XFT_HAS_*_VEC
+macro is set, the native-width forms do the same on the 8-byte vector.
 .Ss Mask extraction
 Mask extraction is the same code everywhere.
 Every
@@ -753,6 +879,7 @@ v = xft_vmask_load(ptr, (t_nmask)(~(-1ULL << n)));
 .Xr xft_cstr 3 ,
 .Xr xft_hash 3 ,
 .Xr xft_mem 3 ,
+.Xr xft_ml 3 ,
 .Xr xft_swissmap 3 ,
 .Xr xft_vec 3 ,
 .Xr xft 7
@@ -768,6 +895,12 @@ with
 \-
 .Fa n
 outside 0 to 63 are undefined behavior, as they shift by 64 or more.
+.Pp
+Without
+.Dv XFT_HAS_512_VEC
+the masked arithmetic computes the unselected lanes before clearing them, so
+a division by zero or an invalid operation in an unselected lane can raise
+floating-point exception flags.
 .Pp
 Mask extraction relies on Clang's
 .Vt bool
