@@ -40,7 +40,7 @@ static t_result	map_ring(t_io_uring *r, t_size s, t_u64a offset, t_any *out)
 	xft_memset(r, 0, sizeof(*r));
 	r->fd = -1;
 	*out = nullptr;
-	return ((t_result){.ok = KO, .err = -(t_uptr)ptr});
+	return ((t_result){.ok = KO, .err = (t_err)-(t_uptr)ptr});
 }
 
 __attribute__((__nonnull__(1, 2)))

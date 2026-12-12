@@ -18,7 +18,7 @@ t_fd	net_listen(const t_ip_addr *addr)
 
 	net_check(xft_open_socket(addr->family, xft_socket_tcp, &fd).ok,
 		"xft_open_socket listener");
-	net_check(xft_bind_socket(fd, addr, (t_ip_bind_opts){0}).ok
+	net_check(xft_bind_socket(fd, addr, (t_ip_bind_opts){.reuse_addr = 1}).ok
 		&& xft_listen_socket(fd, 0).ok, "xft_bind_socket + xft_listen_socket");
 	return (fd);
 }
