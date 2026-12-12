@@ -63,18 +63,6 @@ typedef __attribute__((vector_size(64), aligned(1), __may_alias__)) t_i32\
 typedef __attribute__((vector_size(64), aligned(1), __may_alias__)) t_llong\
 																	t_vs64_512;
 
-typedef __attribute__((vector_size(16), aligned(1), __may_alias__)) t_f32\
-																	t_vf32_128;
-
-typedef __attribute__((vector_size(16), aligned(1), __may_alias__)) t_f64\
-																	t_vf64_128;
-
-typedef __attribute__((vector_size(32), aligned(1), __may_alias__)) t_f32\
-																	t_vf32_256;
-
-typedef __attribute__((vector_size(32), aligned(1), __may_alias__)) t_f64\
-																	t_vf64_256;
-
 # else
 
 typedef t_vu16_128													t_vs16_128;
@@ -86,18 +74,6 @@ typedef t_vu64_256													t_vs64_256;
 typedef t_vu16_512													t_vs16_512;
 typedef t_vu32_512													t_vs32_512;
 typedef t_vu64_512													t_vs64_512;
-
-typedef __attribute__((vector_size(16), aligned(1), __may_alias__)) t_f32\
-																	t_vf32_128;
-
-typedef __attribute__((vector_size(16), aligned(1), __may_alias__)) t_f64\
-																	t_vf64_128;
-
-typedef __attribute__((vector_size(32), aligned(1), __may_alias__)) t_f32\
-																	t_vf32_256;
-
-typedef __attribute__((vector_size(32), aligned(1), __may_alias__)) t_f64\
-																	t_vf64_256;
 
 typedef t_vu128														t_vc128;
 typedef t_vu256														t_vc256;

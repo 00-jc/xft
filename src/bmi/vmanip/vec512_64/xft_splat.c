@@ -17,7 +17,7 @@
 __attribute__((__always_inline__, __flatten__, const, __used__))
 inline t_vu64_512	xft_vsplat512_64(t_u64 b)
 {
-	return ((t_vu64_512){} + b);
+	return ((t_vu64_512){b, b, b, b, b, b, b, b});
 }
 
 #endif

@@ -41,7 +41,7 @@ inline t_nvec32	xft_vsplat32(t_u32 b)
 __attribute__((__always_inline__, __flatten__, const, __used__))
 inline t_nvec32	xft_vsplat32(t_u32 b)
 {
-	return ((t_nvec32){} + b);
+	return ((t_nvec32){b, b});
 }
 
 #endif

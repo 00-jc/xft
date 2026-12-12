@@ -41,7 +41,7 @@ inline t_nvec	xft_vsplat(t_u8 b)
 __attribute__((__always_inline__, __flatten__, const, __used__))
 inline t_nvec	xft_vsplat(t_u8 b)
 {
-	return ((t_nvec){} + b);
+	return ((t_nvec){b, b, b, b, b, b, b, b});
 }
 
 #endif

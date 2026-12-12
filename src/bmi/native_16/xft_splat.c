@@ -41,7 +41,7 @@ inline t_nvec16	xft_vsplat16(t_u16 b)
 __attribute__((__always_inline__, __flatten__, const, __used__))
 inline t_nvec16	xft_vsplat16(t_u16 b)
 {
-	return ((t_nvec16){} + b);
+	return ((t_nvec16){b, b, b, b});
 }
 
 #endif

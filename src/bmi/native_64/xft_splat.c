@@ -41,7 +41,7 @@ inline t_nvec64	xft_vsplat64(t_u64 b)
 __attribute__((__always_inline__, __flatten__, const, __used__))
 inline t_nvec64	xft_vsplat64(t_u64 b)
 {
-	return ((t_nvec64){} + b);
+	return ((t_nvec64){b});
 }
 
 #endif

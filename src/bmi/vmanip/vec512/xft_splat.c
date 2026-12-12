@@ -17,7 +17,12 @@
 __attribute__((__always_inline__, __flatten__, const, __used__))
 inline t_vu512	xft_vsplat512(t_u8 b)
 {
-	return ((t_vu512){} + b);
+	return ((t_vu512){
+		b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b,
+		b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b,
+		b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b,
+		b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b
+	});
 }
 
 #endif

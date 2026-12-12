@@ -17,7 +17,10 @@
 __attribute__((__always_inline__, __flatten__, const, __used__))
 inline t_vu256	xft_vsplat256(t_u8 b)
 {
-	return ((t_vu256){} + b);
+	return ((t_vu256){
+		b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b,
+		b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b
+	});
 }
 
 #endif

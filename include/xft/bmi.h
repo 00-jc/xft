@@ -147,6 +147,20 @@ t_nvec			xft_vcompress(t_nvec vec, t_nmask mask)\
 t_nveca			xft_vmask_load(t_cany ptr, t_nmask mask)\
 					__attribute__((__nonnull__(1), pure));
 t_nvec			xft_viota(void) __attribute__((const));
+t_u8			xft_vreduce_add(t_nvec vec)\
+					__attribute__((const));
+t_u8			xft_vreduce_mul(t_nvec vec)\
+					__attribute__((const));
+t_u8			xft_vreduce_min(t_nvec vec)\
+					__attribute__((const));
+t_u8			xft_vreduce_max(t_nvec vec)\
+					__attribute__((const));
+t_u8			xft_vreduce_and(t_nvec vec)\
+					__attribute__((const));
+t_u8			xft_vreduce_or(t_nvec vec)\
+					__attribute__((const));
+t_u8			xft_vreduce_xor(t_nvec vec)\
+					__attribute__((const));
 
 t_nvec16		xft_vsplat16(t_u16 b)\
 					__attribute__((const));
@@ -163,6 +177,20 @@ t_nvec16		xft_vcompress16(t_nvec16a vec, t_nmask16 mask)\
 t_nvec16a		xft_vmask_load16(t_cany ptr, t_nmask16 mask)\
 					__attribute__((__nonnull__(1), pure));
 t_nvec16a		xft_viota16(void) __attribute__((const));
+t_u16			xft_vreduce_add16(t_nvec16 vec)\
+					__attribute__((const));
+t_u16			xft_vreduce_mul16(t_nvec16 vec)\
+					__attribute__((const));
+t_u16			xft_vreduce_min16(t_nvec16 vec)\
+					__attribute__((const));
+t_u16			xft_vreduce_max16(t_nvec16 vec)\
+					__attribute__((const));
+t_u16			xft_vreduce_and16(t_nvec16 vec)\
+					__attribute__((const));
+t_u16			xft_vreduce_or16(t_nvec16 vec)\
+					__attribute__((const));
+t_u16			xft_vreduce_xor16(t_nvec16 vec)\
+					__attribute__((const));
 
 t_nvec32		xft_vsplat32(t_u32 b)\
 					__attribute__((const));
@@ -179,6 +207,20 @@ t_nvec32		xft_vcompress32(t_nvec32a vec, t_nmask32 mask)\
 t_nvec32a		xft_vmask_load32(t_cany ptr, t_nmask32 mask)\
 					__attribute__((__nonnull__(1), pure));
 t_nvec32a		xft_viota32(void) __attribute__((const));
+t_u32			xft_vreduce_add32(t_nvec32 vec)\
+					__attribute__((const));
+t_u32			xft_vreduce_mul32(t_nvec32 vec)\
+					__attribute__((const));
+t_u32			xft_vreduce_min32(t_nvec32 vec)\
+					__attribute__((const));
+t_u32			xft_vreduce_max32(t_nvec32 vec)\
+					__attribute__((const));
+t_u32			xft_vreduce_and32(t_nvec32 vec)\
+					__attribute__((const));
+t_u32			xft_vreduce_or32(t_nvec32 vec)\
+					__attribute__((const));
+t_u32			xft_vreduce_xor32(t_nvec32 vec)\
+					__attribute__((const));
 
 t_nvec64		xft_vsplat64(t_u64 b)\
 					__attribute__((const));
@@ -195,5 +237,63 @@ t_nvec64		xft_vcompress64(t_nvec64a vec, t_nmask64 mask)\
 t_nvec64a		xft_vmask_load64(t_cany ptr, t_nmask64 mask)\
 					__attribute__((__nonnull__(1), pure));
 t_nvec64a		xft_viota64(void) __attribute__((const));
+t_u64			xft_vreduce_add64(t_nvec64 vec)\
+					__attribute__((const));
+t_u64			xft_vreduce_mul64(t_nvec64 vec)\
+					__attribute__((const));
+t_u64			xft_vreduce_min64(t_nvec64 vec)\
+					__attribute__((const));
+t_u64			xft_vreduce_max64(t_nvec64 vec)\
+					__attribute__((const));
+t_u64			xft_vreduce_and64(t_nvec64 vec)\
+					__attribute__((const));
+t_u64			xft_vreduce_or64(t_nvec64 vec)\
+					__attribute__((const));
+t_u64			xft_vreduce_xor64(t_nvec64 vec)\
+					__attribute__((const));
+
+t_nvecf32		xft_vsplatf32(t_f32 b)\
+					__attribute__((const));
+t_nmask32		xft_vmaskf32(t_nvecf32 vec)\
+					__attribute__((const));
+t_nmask32		xft_veqmaskf32(t_nvecf32 vec, t_f32 b)\
+					__attribute__((const));
+t_nmask32		xft_vrangemaskf32(t_nvecf32a v, t_f32 lo, t_f32 hi)\
+					__attribute__((const));
+t_nvecf32		xft_vcompressf32(t_nvecf32a vec, t_nmask32 mask)\
+					__attribute__((const));
+t_nvecf32a		xft_vmask_loadf32(t_cany ptr, t_nmask32 mask)\
+					__attribute__((__nonnull__(1), pure));
+t_nvecf32a		xft_viotaf32(void) __attribute__((const));
+t_f32			xft_vreduce_addf32(t_nvecf32 vec)\
+					__attribute__((const));
+t_f32			xft_vreduce_mulf32(t_nvecf32 vec)\
+					__attribute__((const));
+t_f32			xft_vreduce_minf32(t_nvecf32 vec)\
+					__attribute__((const));
+t_f32			xft_vreduce_maxf32(t_nvecf32 vec)\
+					__attribute__((const));
+
+t_nvecf64		xft_vsplatf64(t_f64 b)\
+					__attribute__((const));
+t_nmask64		xft_vmaskf64(t_nvecf64 vec)\
+					__attribute__((const));
+t_nmask64		xft_veqmaskf64(t_nvecf64 vec, t_f64 b)\
+					__attribute__((const));
+t_nmask64		xft_vrangemaskf64(t_nvecf64a v, t_f64 lo, t_f64 hi)\
+					__attribute__((const));
+t_nvecf64		xft_vcompressf64(t_nvecf64a vec, t_nmask64 mask)\
+					__attribute__((const));
+t_nvecf64a		xft_vmask_loadf64(t_cany ptr, t_nmask64 mask)\
+					__attribute__((__nonnull__(1), pure));
+t_nvecf64a		xft_viotaf64(void) __attribute__((const));
+t_f64			xft_vreduce_addf64(t_nvecf64 vec)\
+					__attribute__((const));
+t_f64			xft_vreduce_mulf64(t_nvecf64 vec)\
+					__attribute__((const));
+t_f64			xft_vreduce_minf64(t_nvecf64 vec)\
+					__attribute__((const));
+t_f64			xft_vreduce_maxf64(t_nvecf64 vec)\
+					__attribute__((const));
 
 #endif
