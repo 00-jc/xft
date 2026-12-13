@@ -58,7 +58,7 @@ See [INSTALL.md](INSTALL.md) for what the build installs and where.
 | `-Dlto` | `true` | Full link-time optimization |
 | `-Dfast-math` | `false` | `-ffast-math` |
 | `-Dllc` | `16777216` | Last level cache size in bytes, used to pick the non-temporal thresholds |
-| `-Dmalloc-emulation` | `false` | Defines `XFT_MALLOC_EMULATION` and builds `xft_malloc_emu(3)`; the program must define `t_ts_gpa xft_global_gpa` and set it with `xft_new_ts_gpa` before the first call |
+| `-Dmalloc-emulation` | `false` | Defines `XFT_MALLOC_EMULATION` and builds `xft_malloc_emu(3)`; the program must define `t_allocator xft_global_allocator` and set it to an allocator before the first call |
 | `-Dtests` | `false` | Unit tests (always sanitized) |
 | `-Dfuzz` | `false` | Fuzz targets; requires `-Dsanitize -Duse-libc` |
 | `-Dbenches` | `false` | Benchmarks; requires `-Doptimize=fast`, Linux only, no `-Dsanitize` |

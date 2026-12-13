@@ -18,12 +18,13 @@
 
 t_any	xft_malloc_emu(t_size size)
 {
-	extern t_ts_gpa	xft_global_gpa;
-	t_buffer		b;
+	extern t_allocator	xft_global_allocator;
+	t_buffer			b;
 
 	if (__builtin_add_overflow(size, 16, &size))
 		return (nullptr);
-	b = xft_ts_gpa_alloc(&xft_global_gpa, size, 16);
+	b = xft_global_allocator.vtable->allocate(
+			xft_global_allocator.allocator, size, 16);
 	if (__builtin_expect(!b.mem, 0))
 		return (nullptr);
 	*(t_size *)b.mem = b.size;
@@ -45,16 +46,16 @@ t_any	xft_calloc_emu(t_size n, t_size size)
 
 t_any	xft_realloc_emu(t_any ptr, t_size size)
 {
-	extern t_ts_gpa	xft_global_gpa;
-	t_u8			*base;
-	t_buffer		b;
+	extern t_allocator	xft_global_allocator;
+	t_u8				*base;
+	t_buffer			b;
 
 	if (!ptr)
 		return (xft_malloc_emu(size));
 	if (__builtin_add_overflow(size, 16, &size))
 		return (nullptr);
 	base = (t_u8 *)ptr - 16;
-	b = xft_ts_gpa_realloc(&xft_global_gpa,
+	b = xft_global_allocator.vtable->realloc(xft_global_allocator.allocator,
 			xft_fatptr(base, *(t_size *)base), size, 16);
 	if (__builtin_expect(!b.mem, 0))
 		return (nullptr);
@@ -64,13 +65,14 @@ t_any	xft_realloc_emu(t_any ptr, t_size size)
 
 void	xft_free_emu(t_any ptr)
 {
-	extern t_ts_gpa	xft_global_gpa;
-	t_u8			*base;
+	extern t_allocator	xft_global_allocator;
+	t_u8				*base;
 
 	if (!ptr)
 		return ;
 	base = (t_u8 *)ptr - 16;
-	xft_ts_gpa_free(&xft_global_gpa, xft_fatptr(base, *(t_size *)base));
+	xft_global_allocator.vtable->free(xft_global_allocator.allocator,
+		xft_fatptr(base, *(t_size *)base));
 }
 
 #endif

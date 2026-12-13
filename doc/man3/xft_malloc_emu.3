@@ -6,7 +6,7 @@
 .Nm xft_calloc_emu ,
 .Nm xft_realloc_emu ,
 .Nm xft_free_emu
-.Nd malloc-compatible functions over a global thread-safe allocator
+.Nd malloc-compatible functions over a global allocator
 .Sh SYNOPSIS
 .In xft/alloc.h
 .Ft t_any
@@ -33,28 +33,37 @@ and
 .Xr free 3 ,
 so they can be passed to libraries that take allocation callbacks without a
 context pointer.
-They allocate from a
-.Vt t_ts_gpa
+They allocate through a
+.Vt t_allocator
 named
-.Va xft_global_gpa ,
+.Va xft_global_allocator ,
 which the library declares but does not define.
 A program built with
 .Dv XFT_MALLOC_EMULATION
-must define it and set it with
-.Fn xft_new_ts_gpa
-before the first call:
+must define it and set it to an allocator from
+.Xr xft_alloc 3 ,
+such as the one
+.Fn xft_ts_gpa_allocator
+returns, before the first call:
 .Bd -literal -offset indent
-t_ts_gpa	xft_global_gpa;
+t_allocator	xft_global_allocator;
 .Ed
 .Pp
-Every call locks the mutex of
-.Va xft_global_gpa
-through
-.Fn xft_ts_gpa_alloc ,
-.Fn xft_ts_gpa_realloc
+Each call goes through the
+.Fa allocate ,
+.Fa realloc
 or
-.Fn xft_ts_gpa_free ,
-so the functions can be called from any thread.
+.Fa free
+entry of
+.Va xft_global_allocator Ns 's
+vtable, so the functions are as thread-safe as the chosen allocator:
+.Fn xft_ts_gpa_allocator ,
+.Fn xft_ts_reporta_allocator
+and
+.Fn xft_ts_arena_allocator
+can be called from any thread,
+.Fn xft_gpa_allocator
+and the other single-threaded ones from one thread only.
 .Ss Block layout
 Each block is requested from the allocator with 16 more bytes than
 .Fa size
@@ -73,11 +82,10 @@ to rebuild the
 .Vt t_buffer
 the allocator expects.
 .Pp
-The stored size is the allocator's rounded size, described in
+The stored size is the size the allocator returned, not the requested one,
+so an allocator that rounds sizes, such as the one described in
 .Xr xft_gpa 3 ,
-not the requested one, so a block keeps its class when
-.Fn xft_gpa_realloc
-returns it unchanged on a shrink.
+gets back the full block it handed out.
 .Ss Functions
 .Fn xft_malloc_emu
 allocates a block of at least
@@ -102,12 +110,11 @@ when
 .Fa ptr
 is
 .Dv nullptr .
-Otherwise it passes the block to
-.Fn xft_ts_gpa_realloc ,
-which keeps the block when
+Otherwise it passes the block and
 .Fa size
-plus 16 fits in it and otherwise moves it, copying the smaller of the two
-sizes.
+plus 16 to the allocator's
+.Fa realloc
+entry, which decides whether the block stays or moves.
 .Pp
 .Fn xft_free_emu
 returns the block to the allocator, and does nothing when
@@ -144,16 +151,19 @@ of 0 returns a pointer to a 16-byte block that must be freed.
 .Sh EXAMPLES
 Installing the functions as the allocator of a C library:
 .Bd -literal -offset indent
-t_ts_gpa	xft_global_gpa;
+t_allocator	xft_global_allocator;
 
 int	main(void)
 {
-	if (!xft_new_ts_gpa(&xft_global_gpa).ok)
+	t_ts_gpa	gpa;
+
+	if (!xft_new_ts_gpa(&gpa).ok)
 		return (1);
+	xft_global_allocator = xft_ts_gpa_allocator(&gpa);
 	ts_set_allocator(xft_malloc_emu, xft_calloc_emu,
 		xft_realloc_emu, xft_free_emu);
 	...
-	xft_ts_gpa_destroy(&xft_global_gpa);
+	xft_ts_gpa_destroy(&gpa);
 	return (0);
 }
 .Ed
@@ -163,13 +173,11 @@ int	main(void)
 .Xr xft 7
 .Sh CAVEATS
 A program that calls any of the functions and does not define
-.Va xft_global_gpa
+.Va xft_global_allocator
 fails to link.
 Calling them before
-.Fn xft_new_ts_gpa
-or after
-.Fn xft_ts_gpa_destroy
-is undefined behavior.
+.Va xft_global_allocator
+is set, or after its allocator is destroyed, is undefined behavior.
 .Pp
 Passing a pointer that did not come from these functions to
 .Fn xft_realloc_emu
@@ -177,13 +185,11 @@ or
 .Fn xft_free_emu
 is undefined behavior, as is mixing them with
 .Xr free 3
-or the
-.Fn xft_ts_gpa_*
-functions on the same block.
+or direct calls to the allocator on the same block.
 .Pp
 None of the functions set
 .Va errno .
 .Pp
-Alignments above 16 are not available; use
-.Fn xft_gpa_alloc
-with an explicit alignment for those.
+Alignments above 16 are not available; call the allocator's
+.Fa allocate
+entry with an explicit alignment for those.
