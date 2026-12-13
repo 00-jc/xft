@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nmask	xft_veqmask(t_nvec vec, t_u8 b)
 {
 	return (xft_veqmask512(vec, b));
@@ -22,7 +22,7 @@ inline t_nmask	xft_veqmask(t_nvec vec, t_u8 b)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nmask	xft_veqmask(t_nvec vec, t_u8 b)
 {
 	return (xft_veqmask256(vec, b));
@@ -30,7 +30,7 @@ inline t_nmask	xft_veqmask(t_nvec vec, t_u8 b)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nmask	xft_veqmask(t_nvec vec, t_u8 b)
 {
 	return (xft_veqmask128(vec, b));
@@ -38,7 +38,7 @@ inline t_nmask	xft_veqmask(t_nvec vec, t_u8 b)
 
 #else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nmask	xft_veqmask(t_nvec vec, t_u8 b)
 {
 	const t_nvec	z = vec ^ xft_vsplat(b);

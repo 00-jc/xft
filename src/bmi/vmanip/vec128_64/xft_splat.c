@@ -14,7 +14,7 @@
 
 #if XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vu64_128	xft_vsplat128_64(t_u64 b)
 {
 	return ((t_vu64_128){b, b});

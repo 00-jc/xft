@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_f32	xft_vreduce_add512_f32(t_vf32_512 vec)
 {
 	return (__builtin_ia32_reduce_fadd_ps512(-0.0f, vec));

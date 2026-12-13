@@ -106,7 +106,7 @@ static inline void	xft_sysinfo_tls(t_sysinfo_linux *__restrict__ const l)
 			l->tls_block_offset + tls->p_memsz);
 }
 
-__attribute__((__nonnull__(1), __always_inline__, __used__, pure, __flatten__))
+__attribute__((__nonnull__(1), __always_inline__, __used__, pure))
 inline t_sysinfo	xft_get_sysinfo(const t_any *__restrict__ sp)
 {
 	t_sysinfo	info;

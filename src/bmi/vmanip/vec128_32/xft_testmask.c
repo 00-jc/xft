@@ -16,7 +16,7 @@
 
 # ifndef __clang__
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vtestmask128_32(t_vu32_128 vec, t_u32 b)
 {
 	return (__builtin_ia32_ptestmd128((t_vs32_128)vec,
@@ -25,7 +25,7 @@ inline t_u8	xft_vtestmask128_32(t_vu32_128 vec, t_u32 b)
 
 # else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vtestmask128_32(t_vu32_128 vec, t_u32 b)
 {
 	return (__builtin_ia32_cmpd128_mask((t_vs32_128)(vec & xft_vsplat128_32(b)),
@@ -36,7 +36,7 @@ inline t_u8	xft_vtestmask128_32(t_vu32_128 vec, t_u32 b)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vtestmask128_32(t_vu32_128 vec, t_u32 b)
 {
 	return (xft_vmask128_32((t_vu32_128)((vec & xft_vsplat128_32(b)) != 0)));

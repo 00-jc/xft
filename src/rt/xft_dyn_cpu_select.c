@@ -62,7 +62,7 @@ static inline t_x86_ver	xft_x86_ver(void)
 	return (XFT_X86_V4);
 }
 
-__attribute__((const, __always_inline__, __flatten__, __used__))
+__attribute__((const, __always_inline__, __used__))
 inline t_xft_arch	xft_dyn_cpu_select(void)
 {
 	t_xft_arch	v;

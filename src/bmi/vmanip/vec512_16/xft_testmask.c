@@ -16,7 +16,7 @@
 
 # ifndef __clang__
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u32a	xft_vtestmask512_16(t_vu16_512 vec, t_u16 b)
 {
 	return (__builtin_ia32_ptestmw512((t_vs16_512)vec,
@@ -25,7 +25,7 @@ inline t_u32a	xft_vtestmask512_16(t_vu16_512 vec, t_u16 b)
 
 # else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u32a	xft_vtestmask512_16(t_vu16_512 vec, t_u16 b)
 {
 	return (__builtin_ia32_cmpw512_mask((t_vs16_512)(vec & xft_vsplat512_16(b)),

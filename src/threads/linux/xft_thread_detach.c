@@ -14,7 +14,7 @@
 
 #if defined(__linux__) && !defined(XFT_REQUIRE_LIBC)
 
-__attribute__((__nonnull__(1), __flatten__))
+__attribute__((__nonnull__(1)))
 void	xft_thread_detach(t_thread *__restrict__ const thread)
 {
 	if (__atomic_exchange_n(&thread->instance->status, THREAD_DETACHED,

@@ -36,7 +36,7 @@ static t_result	xft__udp_reader_stream(t_reader *r, t_writer *w, t_size limit,
 	return ((t_result){.ok = OK});
 }
 
-__attribute__((__nonnull__(1), __flatten__, __always_inline__, __used__))
+__attribute__((__nonnull__(1), __always_inline__, __used__))
 inline t_reader	xft_udp_reader(t_reader_ctx_udp *ctx, t_fd fd, t_buffer buffer)
 {
 	static t_reader_vtable const	vtable = {

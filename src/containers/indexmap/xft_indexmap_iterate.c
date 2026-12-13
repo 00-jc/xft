@@ -12,7 +12,7 @@
 
 #include <xft/xft_p_indexmap.h>
 
-__attribute__((__nonnull__(1), __flatten__))
+__attribute__((__nonnull__(1)))
 void	xft_indexmap_iterate(t_indexmap *__restrict__ const map,
 	t_imap_iter_callback f)
 {

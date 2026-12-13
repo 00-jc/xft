@@ -14,7 +14,7 @@
 
 #if XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vf32_128	xft_vcompress128_f32(t_vf32_128a vec, t_u8 mask)
 {
 	return ((t_vf32_128)xft_vcompress128_32((t_vu32_128a)vec, mask));

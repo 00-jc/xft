@@ -14,7 +14,7 @@
 #include <xft/atomics.h>
 #include <stdatomic.h>
 
-__attribute__((__nonnull__(1), __used__, __flatten__))
+__attribute__((__nonnull__(1), __used__))
 inline void	xft_mutex_unlock(t_mutex *__restrict__ const mutex)
 {
 	t_u32				val;

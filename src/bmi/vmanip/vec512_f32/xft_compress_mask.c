@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vf32_512	xft_vcompress512_f32(t_vf32_512a vec, t_u16a mask)
 {
 	return ((t_vf32_512)xft_vcompress512_32((t_vu32_512a)vec, mask));

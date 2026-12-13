@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u16a	xft_veqmask512_f32(t_vf32_512 vec, t_f32 b)
 {
 	return (__builtin_ia32_cmpps512_mask(vec, xft_vsplat512_f32(b),

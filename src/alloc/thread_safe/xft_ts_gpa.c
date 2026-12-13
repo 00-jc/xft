@@ -25,7 +25,7 @@ t_result	xft_new_ts_gpa(t_ts_gpa *gpa)
 	return ((t_result){.ok = OK});
 }
 
-__attribute__((__flatten__, __nonnull__(1)))
+__attribute__((__nonnull__(1)))
 t_buffer	xft_ts_gpa_alloc(t_any alloc, t_size size, t_size align)
 {
 	t_buffer	buf;
@@ -36,7 +36,7 @@ t_buffer	xft_ts_gpa_alloc(t_any alloc, t_size size, t_size align)
 	return (buf);
 }
 
-__attribute__((__flatten__, __nonnull__(1)))
+__attribute__((__nonnull__(1)))
 t_buffer	xft_ts_gpa_realloc(t_any alloc, t_buffer buf, t_size newsize,
 				t_size align)
 {
@@ -46,7 +46,7 @@ t_buffer	xft_ts_gpa_realloc(t_any alloc, t_buffer buf, t_size newsize,
 	return (buf);
 }
 
-__attribute__((__flatten__, __nonnull__(1)))
+__attribute__((__nonnull__(1)))
 void	xft_ts_gpa_free(t_any alloc, t_buffer buf)
 {
 	xft_mutex_lock(&((t_ts_gpa *)alloc)->mutex, xft_lock_fast);
@@ -54,7 +54,7 @@ void	xft_ts_gpa_free(t_any alloc, t_buffer buf)
 	xft_mutex_unlock(&((t_ts_gpa *)alloc)->mutex);
 }
 
-__attribute__((__flatten__, __nonnull__(1)))
+__attribute__((__nonnull__(1)))
 void	xft_ts_gpa_destroy(t_any alloc)
 {
 	xft_mutex_lock(&((t_ts_gpa *)alloc)->mutex, xft_lock_fast);

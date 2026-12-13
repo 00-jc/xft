@@ -40,7 +40,7 @@ static inline void	xft__cancel_pending(t_threadpool *__restrict__ const tp)
 	}
 }
 
-__attribute__((__nonnull__(2), __flatten__))
+__attribute__((__nonnull__(2)))
 void	xft_threadpool_cancel(t_allocator allocator,
 	t_threadpool *__restrict__ const tp)
 {

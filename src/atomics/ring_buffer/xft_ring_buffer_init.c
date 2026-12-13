@@ -13,7 +13,7 @@
 #include <xft/atomics.h>
 #include <xft/alloc.h>
 
-__attribute__((__flatten__, __nonnull__(2)))
+__attribute__((__nonnull__(2)))
 t_result	xft_new_ring_buffer(t_allocator allocator,
 	t_ring_buffer *__restrict__ const rb, t_u32a min_size)
 {
@@ -39,7 +39,7 @@ t_result	xft_new_ring_buffer(t_allocator allocator,
 	return ((t_result){.ok = OK});
 }
 
-__attribute__((__nonnull__(2), __flatten__))
+__attribute__((__nonnull__(2)))
 void	xft_destroy_ring_buffer(t_allocator allocator,
 	t_ring_buffer *__restrict__ const rb)
 {

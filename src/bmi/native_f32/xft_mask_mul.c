@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf32	xft_vmask_mulf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)
 {
 	return (xft_vmask_mul512_f32(a, b, mask));
@@ -22,7 +22,7 @@ inline t_nvecf32	xft_vmask_mulf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf32	xft_vmask_mulf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)
 {
 	return (xft_vmask_mul256_f32(a, b, mask));
@@ -30,7 +30,7 @@ inline t_nvecf32	xft_vmask_mulf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf32	xft_vmask_mulf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)
 {
 	return (xft_vmask_mul128_f32(a, b, mask));
@@ -38,7 +38,7 @@ inline t_nvecf32	xft_vmask_mulf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)
 
 #else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf32	xft_vmask_mulf32(t_nvecf32 a, t_nvecf32 b, t_nmask32 mask)
 {
 	return ((t_nvecf32)((t_nvec32)(a * b)

@@ -15,7 +15,7 @@
 #if XFT_HAS_256_VEC
 
 __attribute__((__nonnull__(1), pure, __no_sanitize_address__,
-	__always_inline__, __flatten__, __used__))
+	__always_inline__, __used__))
 inline t_vf64_256a	xft_vmask_load256_f64(t_cany ptr, t_u8 mask)
 {
 	return ((t_vf64_256a)xft_vmask_load256_64(ptr, mask));

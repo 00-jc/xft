@@ -28,7 +28,7 @@ void	xft_threadpool_wait_task(t_task *__restrict__ const task)
 	xft_wait_for_signal(&task->completion, 0);
 }
 
-__attribute__((__nonnull__(1), __flatten__))
+__attribute__((__nonnull__(1)))
 void	xft_threadpool_wait_all(t_threadpool *__restrict__ const tp)
 {
 	t_u32a	pending;

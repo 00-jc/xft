@@ -15,7 +15,7 @@
 #if XFT_HAS_128_VEC
 
 __attribute__((__nonnull__(1), pure, __no_sanitize_address__,
-	__always_inline__, __flatten__, __used__))
+	__always_inline__, __used__))
 inline t_vf32_128a	xft_vmask_load128_f32(t_cany ptr, t_u8 mask)
 {
 	return ((t_vf32_128a)xft_vmask_load128_32(ptr, mask));

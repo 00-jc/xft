@@ -17,7 +17,7 @@
 # include <xft/bmi.h>
 # include <xft/xft_p_syscalls.h>
 
-__attribute__((__nonnull__(3), __flatten__, __always_inline__, __used__))
+__attribute__((__nonnull__(3), __always_inline__, __used__))
 inline t_result	xft_open_socket(t_ip_family family, t_socket_type type,
 	t_fd *sock)
 {
@@ -64,7 +64,7 @@ static inline t_result	xft__set_bind_opts(int fd, t_ip_bind_opts opts,
 	return (ret);
 }
 
-__attribute__((__nonnull__(2), __flatten__))
+__attribute__((__nonnull__(2)))
 t_result	xft_bind_socket(t_fd sock, const t_ip_addr *addr,
 	t_ip_bind_opts opts)
 {
@@ -80,14 +80,14 @@ t_result	xft_bind_socket(t_fd sock, const t_ip_addr *addr,
 	return (xft_bind(fd, (t_sockaddr *)&sa, len));
 }
 
-__attribute__((__flatten__, __always_inline__, __used__))
+__attribute__((__always_inline__, __used__))
 inline t_result	xft_listen_socket(t_fd sock, t_u32a backlog)
 {
 	return (xft_listen((int)sock, (int)xft_tern(backlog == 0, xft_somaxconn,
 				backlog)));
 }
 
-__attribute__((__flatten__, __always_inline__, __used__))
+__attribute__((__always_inline__, __used__))
 inline t_result	xft_close_socket(t_fd sock)
 {
 	return (xft_close((int)sock));

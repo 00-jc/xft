@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vf64_512	xft_vmask_xor512_f64(t_vf64_512 a, t_vf64_512 b, t_u8 mask)
 {
 	return ((t_vf64_512)xft_vmask_xor512_64((t_vu64_512)a, (t_vu64_512)b,

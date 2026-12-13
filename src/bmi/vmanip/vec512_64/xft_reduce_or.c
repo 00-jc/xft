@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u64	xft_vreduce_or512_64(t_vu64_512 vec)
 {
 	return (__builtin_reduce_or(vec));

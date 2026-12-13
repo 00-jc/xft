@@ -16,7 +16,7 @@
 
 # include <xft/xft_p_syscalls.h>
 
-__attribute__((__nonnull__(2), __flatten__))
+__attribute__((__nonnull__(2)))
 t_result	xft_connect_socket(t_fd sock, const t_ip_addr *addr,
 	t_connect_options opts)
 {
@@ -39,7 +39,7 @@ t_result	xft_connect_socket(t_fd sock, const t_ip_addr *addr,
 	return (xft_setsockopt(fd, xft_sol_socket, xft_so_sndtimeo_new, val));
 }
 
-__attribute__((__nonnull__(3), __flatten__))
+__attribute__((__nonnull__(3)))
 t_result	xft_accept_socket(t_fd server, t_ip_addr *peer, t_fd *conn)
 {
 	t_sockaddr_in6	sa;

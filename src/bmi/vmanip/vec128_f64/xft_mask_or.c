@@ -14,7 +14,7 @@
 
 #if XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vf64_128	xft_vmask_or128_f64(t_vf64_128 a, t_vf64_128 b, t_u8 mask)
 {
 	return ((t_vf64_128)xft_vmask_or128_64((t_vu64_128)a, (t_vu64_128)b, mask));

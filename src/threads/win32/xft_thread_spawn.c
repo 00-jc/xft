@@ -28,7 +28,7 @@ static DWORD WINAPI	xft__thread_entry(LPVOID arg)
 	return (0);
 }
 
-__attribute__((__flatten__, __nonnull__(1)))
+__attribute__((__nonnull__(1)))
 t_result	xft_thread_spawn(t_thread *__restrict__ const thread,
 	t_sysinfo sysinfo, t_thread_opts opts)
 {

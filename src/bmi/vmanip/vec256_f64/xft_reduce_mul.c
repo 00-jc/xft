@@ -14,7 +14,7 @@
 
 #if XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_f64	xft_vreduce_mul256_f64(t_vf64_256 vec)
 {
 	return (xft_vreduce_mul128_f64(__builtin_shufflevector(vec, vec,

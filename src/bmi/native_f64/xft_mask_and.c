@@ -12,7 +12,7 @@
 
 #include <xft/types/xft_p_vmanip_types.h>
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf64	xft_vmask_andf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)
 {
 	return ((t_nvecf64)xft_vmask_and64((t_nvec64)a, (t_nvec64)b, mask));

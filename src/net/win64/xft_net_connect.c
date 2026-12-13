@@ -42,7 +42,7 @@ static bool	xft__connect_timeout(SOCKET s, const SOCKADDR *sa, int len,
 	return (ioctlsocket(s, FIONBIO, &mode) == 0);
 }
 
-__attribute__((__nonnull__(2), __flatten__))
+__attribute__((__nonnull__(2)))
 t_result	xft_connect_socket(t_fd sock, const t_ip_addr *addr,
 	t_connect_options opts)
 {
@@ -57,7 +57,7 @@ t_result	xft_connect_socket(t_fd sock, const t_ip_addr *addr,
 	return ((t_result){.ok = (connect(s, (SOCKADDR *)&sa, len) == 0)});
 }
 
-__attribute__((__nonnull__(3), __flatten__))
+__attribute__((__nonnull__(3)))
 t_result	xft_accept_socket(t_fd server, t_ip_addr *peer, t_fd *conn)
 {
 	SOCKADDR_IN6	sa;

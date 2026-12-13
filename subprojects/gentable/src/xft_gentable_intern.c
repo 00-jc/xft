@@ -74,7 +74,7 @@ inline static t_gt_step	gt__tag(const t_gt_classes *__restrict__ const classes,
 	acc->state = (t_gt_state)xft_tern(acc->open, TAG, JMPLINE);
 	acc->cp.type = (t_gt_entry_type)(acc->cp.type | tag);
 	if (__builtin_expect(tag && !xft_vec_push_back(acc->allocator, vec,
-				(const t_u8 *)&acc->cp, sizeof(t_gentable_entry)), 0))
+				(const t_u8 *)&acc->cp, sizeof(t_gentable_entry)).ok, 0))
 		return (GT_FAIL);
 	return ((t_gt_step)xft_tern(acc->open, GT_STALL, GT_NEXT));
 }

@@ -112,7 +112,7 @@ static void	fill_ring(t_io_uring *r, const t_io_uring_params *p)
 	}
 }
 
-__attribute__((__nonnull__(1), __flatten__))
+__attribute__((__nonnull__(1)))
 t_result	xft_new_io_uring(t_io_uring *__restrict__ const
 	ring)
 {

@@ -19,7 +19,7 @@
 # include <xft/mem.h>
 # include <xft/bmi.h>
 
-__attribute__((__flatten__, __always_inline__, pure))
+__attribute__((__always_inline__, pure))
 inline t_ts_offsets	xft__thread_layout(t_sysinfo sysinfo, t_thread_opts opts)
 {
 	t_ts_offsets	offsets;
@@ -90,7 +90,7 @@ static inline t_result	xft__thread_guard(t_u8 *__restrict__ const map,
 	return (res);
 }
 
-__attribute__((__flatten__, __nonnull__(1)))
+__attribute__((__nonnull__(1)))
 t_result	xft_thread_spawn(t_thread *__restrict__ const thread,
 	t_sysinfo sysinfo, t_thread_opts opts)
 {

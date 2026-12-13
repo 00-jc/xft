@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vu64_128	xft_vmask_mul128_64(t_vu64_128 a, t_vu64_128 b, t_u8 mask)
 {
 	return ((t_vu64_128)__builtin_ia32_selectq_128(mask, a * b,
@@ -23,7 +23,7 @@ inline t_vu64_128	xft_vmask_mul128_64(t_vu64_128 a, t_vu64_128 b, t_u8 mask)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vu64_128	xft_vmask_mul128_64(t_vu64_128 a, t_vu64_128 b, t_u8 mask)
 {
 	return ((a * b) & -__builtin_convertvector(__builtin_bit_cast(t_vb2, mask),

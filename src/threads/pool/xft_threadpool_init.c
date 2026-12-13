@@ -34,7 +34,7 @@ static inline void	xft__threadpool_reset(t_threadpool *__restrict__ const tp,
 	tp->q_len = 0;
 }
 
-__attribute__((__nonnull__(4), __flatten__))
+__attribute__((__nonnull__(4)))
 t_result	xft_threadpool_init(t_allocator allocator,
 	const t_sysinfo info, t_thread_opts opts,
 	t_threadpool *__restrict__ const tp)

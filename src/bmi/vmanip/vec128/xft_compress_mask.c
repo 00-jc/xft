@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC && defined(__AVX512VBMI2__)
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vu128	xft_vcompress128(t_vu128a vec, t_u16a mask)
 {
 	return ((t_vu128)__builtin_ia32_compressqi128_mask((t_vc128)vec,
@@ -29,7 +29,7 @@ inline t_vu128	xft_vcompress128(t_vu128a vec, t_u16a mask)
  *	since we need pshuf lut tables, @Revise for a workaround.
  */
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vu128	xft_vcompress128(t_vu128a vec, t_u16a mask)
 {
 	t_vu128a	out;

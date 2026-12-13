@@ -21,7 +21,7 @@
 
 // length from the lead byte in the low 8 bits, 0 for a continuation
 // byte or an 0xF8..0xFF lead
-__attribute__((const, __flatten__, __used__, __always_inline__))
+__attribute__((const, __used__, __always_inline__))
 inline t_u8	xft_xid_codepoint_len(t_u32a codepoint)
 {
 	t_u8		n;

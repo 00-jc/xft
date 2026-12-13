@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvec64	xft_vcompress64(t_nvec64a vec, t_nmask64 mask)
 {
 	return (xft_vcompress512_64(vec, mask));
@@ -22,7 +22,7 @@ inline t_nvec64	xft_vcompress64(t_nvec64a vec, t_nmask64 mask)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvec64	xft_vcompress64(t_nvec64a vec, t_nmask64 mask)
 {
 	return (xft_vcompress256_64(vec, mask));
@@ -30,7 +30,7 @@ inline t_nvec64	xft_vcompress64(t_nvec64a vec, t_nmask64 mask)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvec64	xft_vcompress64(t_nvec64a vec, t_nmask64 mask)
 {
 	return (xft_vcompress128_64(vec, mask));
@@ -38,7 +38,7 @@ inline t_nvec64	xft_vcompress64(t_nvec64a vec, t_nmask64 mask)
 
 #else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvec64	xft_vcompress64(t_nvec64a vec, t_nmask64 mask)
 {
 	t_nvec64	out;

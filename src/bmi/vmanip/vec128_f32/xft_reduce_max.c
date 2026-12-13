@@ -14,7 +14,7 @@
 
 #if XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_f32	xft_vreduce_max128_f32(t_vf32_128 vec)
 {
 	return (__builtin_reduce_max(vec));

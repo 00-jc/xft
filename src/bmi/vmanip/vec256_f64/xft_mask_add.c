@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vf64_256	xft_vmask_add256_f64(t_vf64_256 a, t_vf64_256 b, t_u8 mask)
 {
 	return (__builtin_ia32_selectpd_256(mask, a + b, (t_vf64_256){}));
@@ -22,7 +22,7 @@ inline t_vf64_256	xft_vmask_add256_f64(t_vf64_256 a, t_vf64_256 b, t_u8 mask)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vf64_256	xft_vmask_add256_f64(t_vf64_256 a, t_vf64_256 b, t_u8 mask)
 {
 	return ((t_vf64_256)((t_vu64_256)(a + b)

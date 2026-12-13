@@ -14,7 +14,7 @@
 
 #if XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u32	xft_vreduce_min256_32(t_vu32_256 vec)
 {
 	return (__builtin_reduce_min(vec));

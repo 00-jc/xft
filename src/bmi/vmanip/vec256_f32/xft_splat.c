@@ -14,7 +14,7 @@
 
 #if XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vf32_256	xft_vsplat256_f32(t_f32 b)
 {
 	return ((t_vf32_256){b, b, b, b, b, b, b, b});

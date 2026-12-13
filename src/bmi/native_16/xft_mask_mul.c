@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvec16	xft_vmask_mul16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)
 {
 	return (xft_vmask_mul512_16(a, b, mask));
@@ -22,7 +22,7 @@ inline t_nvec16	xft_vmask_mul16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvec16	xft_vmask_mul16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)
 {
 	return (xft_vmask_mul256_16(a, b, mask));
@@ -30,7 +30,7 @@ inline t_nvec16	xft_vmask_mul16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvec16	xft_vmask_mul16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)
 {
 	return (xft_vmask_mul128_16(a, b, mask));
@@ -38,7 +38,7 @@ inline t_nvec16	xft_vmask_mul16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)
 
 #else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvec16	xft_vmask_mul16(t_nvec16 a, t_nvec16 b, t_nmask16 mask)
 {
 	return ((a * b) & -__builtin_convertvector(__builtin_bit_cast(t_vb4, mask),

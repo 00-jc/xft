@@ -13,15 +13,15 @@
 #include <xft/gentable.h>
 #include <xft/xft_p_syscalls.h>
 
-__attribute__((__nonnull__(1, 2), __always_inline__, __flatten__))
+__attribute__((__nonnull__(1, 2), __always_inline__))
 inline static bool	gt__init_state(t_gentable_state *__restrict__ const state,
 				const char *__restrict__ const path)
 {
-	if (__builtin_expect(!xft_new_gpa(&state->gpa), 0))
+	if (__builtin_expect(!xft_new_gpa(&state->gpa).ok, 0))
 		return (false);
 	state->allocator = xft_gpa_allocator(&state->gpa);
 	if (__builtin_expect(!xft_new_vec(state->allocator, &state->set, 512,
-				sizeof(t_gentable_entry)), 0))
+				sizeof(t_gentable_entry)).ok, 0))
 		return (xft_gpa_destroy(&state->gpa), false);
 	state->database = xft_map_file_into_memory(path);
 	if (__builtin_expect(state->database.mem == nullptr, 0))

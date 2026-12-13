@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_f64	xft_vreduce_max512_f64(t_vf64_512 vec)
 {
 	return (__builtin_ia32_reduce_fmax_pd512(vec));

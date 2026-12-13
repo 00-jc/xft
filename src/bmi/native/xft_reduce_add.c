@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vreduce_add(t_nvec vec)
 {
 	return (xft_vreduce_add512(vec));
@@ -22,7 +22,7 @@ inline t_u8	xft_vreduce_add(t_nvec vec)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vreduce_add(t_nvec vec)
 {
 	return (xft_vreduce_add256(vec));
@@ -30,7 +30,7 @@ inline t_u8	xft_vreduce_add(t_nvec vec)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vreduce_add(t_nvec vec)
 {
 	return (xft_vreduce_add128(vec));
@@ -38,7 +38,7 @@ inline t_u8	xft_vreduce_add(t_nvec vec)
 
 #else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vreduce_add(t_nvec vec)
 {
 	return (__builtin_reduce_add(vec));

@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vu32_512	xft_vsplat512_32(t_u32 b)
 {
 	return ((t_vu32_512){b, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b});

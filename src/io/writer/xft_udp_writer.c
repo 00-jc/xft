@@ -54,7 +54,7 @@ static t_result	xft__udp_writer_drain_all(t_writer *w, t_buffer data)
 	return ((t_result){.ok = OK});
 }
 
-__attribute__((__nonnull__(1, 4), __flatten__, __always_inline__, __used__))
+__attribute__((__nonnull__(1, 4), __always_inline__, __used__))
 inline t_writer	xft_udp_writer(t_writer_ctx_udp *ctx, t_fd fd,
 	t_buffer buffer, const t_ip_addr *dest)
 {

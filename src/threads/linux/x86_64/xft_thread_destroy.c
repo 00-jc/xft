@@ -18,7 +18,7 @@
 
 # if defined(__x86_64__) && !defined(XFT_REQUIRE_LIBC)
 
-__attribute__((__always_inline__, __unused__, __flatten__))
+__attribute__((__always_inline__, __unused__))
 static inline void	xft__set_tid_address(t_any address)
 {
 	t_i64a	ret;
@@ -32,7 +32,7 @@ static inline void	xft__set_tid_address(t_any address)
 	(void)ret;
 }
 
-__attribute__((__always_inline__, __unused__, __flatten__, __noreturn__))
+__attribute__((__always_inline__, __unused__, __noreturn__))
 static inline void	xft__unmap_exit(t_any base, t_size size)
 {
 	__asm__ volatile (
@@ -45,7 +45,7 @@ static inline void	xft__unmap_exit(t_any base, t_size size)
 	__builtin_unreachable();
 }
 
-__attribute__((__nonnull__(1), __noreturn__, __flatten__))
+__attribute__((__nonnull__(1), __noreturn__))
 void	xft_thread_destroy(t_thread_instance *__restrict__ const instance)
 {
 	t_u64a	all;

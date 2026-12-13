@@ -12,7 +12,7 @@
 
 #include <xft/xft_p_threadpool.h>
 
-__attribute__((__nonnull__(2), __flatten__))
+__attribute__((__nonnull__(2)))
 void	xft_threadpool_destroy(t_allocator allocator,
 	t_threadpool *__restrict__ const tp)
 {

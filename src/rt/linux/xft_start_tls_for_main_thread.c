@@ -28,7 +28,6 @@ inline t_uptr	xft_tls_fill(t_u8 *__restrict__ const area,
 	return (tp);
 }
 
-__attribute__((__flatten__))
 t_result	xft_start_tls_for_main_thread(t_sysinfo sysinfo)
 {
 	static t_tls_page						page;

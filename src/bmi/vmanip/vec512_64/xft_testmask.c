@@ -16,7 +16,7 @@
 
 # ifndef __clang__
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vtestmask512_64(t_vu64_512 vec, t_u64 b)
 {
 	return (__builtin_ia32_ptestmq512((t_vs64_512)vec,
@@ -25,7 +25,7 @@ inline t_u8	xft_vtestmask512_64(t_vu64_512 vec, t_u64 b)
 
 # else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vtestmask512_64(t_vu64_512 vec, t_u64 b)
 {
 	return (__builtin_ia32_cmpq512_mask((t_vs64_512)(vec & xft_vsplat512_64(b)),

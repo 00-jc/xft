@@ -14,7 +14,7 @@
 
 #ifdef _WIN32
 
-__attribute__((__nonnull__(1), __flatten__))
+__attribute__((__nonnull__(1)))
 void	xft_thread_detach(t_thread *__restrict__ const thread)
 {
 	CloseHandle((HANDLE)thread->handle);

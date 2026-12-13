@@ -14,7 +14,7 @@
 
 #if XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u16	xft_vreduce_xor128_16(t_vu16_128 vec)
 {
 	return (__builtin_reduce_xor(vec));

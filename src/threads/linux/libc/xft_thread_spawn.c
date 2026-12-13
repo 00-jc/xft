@@ -31,7 +31,7 @@ static t_any	xft__thread_entry(t_any arg)
 	return (nullptr);
 }
 
-__attribute__((__flatten__, __nonnull__(1)))
+__attribute__((__nonnull__(1)))
 t_result	xft_thread_spawn(t_thread *__restrict__ const thread,
 	t_sysinfo sysinfo, t_thread_opts opts)
 {

@@ -14,7 +14,7 @@
 
 #if XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vrangemask256_64(t_vu64_256a v, t_u64 lo, t_u64 hi)
 {
 	return (xft_vmask256_64((t_vu64_256)(v - xft_vsplat256_64(lo)

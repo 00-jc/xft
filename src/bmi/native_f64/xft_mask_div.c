@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf64	xft_vmask_divf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)
 {
 	return (xft_vmask_div512_f64(a, b, mask));
@@ -22,7 +22,7 @@ inline t_nvecf64	xft_vmask_divf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf64	xft_vmask_divf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)
 {
 	return (xft_vmask_div256_f64(a, b, mask));
@@ -30,7 +30,7 @@ inline t_nvecf64	xft_vmask_divf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf64	xft_vmask_divf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)
 {
 	return (xft_vmask_div128_f64(a, b, mask));
@@ -38,7 +38,7 @@ inline t_nvecf64	xft_vmask_divf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)
 
 #else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf64	xft_vmask_divf64(t_nvecf64 a, t_nvecf64 b, t_nmask64 mask)
 {
 	return ((t_nvecf64)((t_nvec64)(a / b)

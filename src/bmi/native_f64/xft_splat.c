@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf64	xft_vsplatf64(t_f64 b)
 {
 	return (xft_vsplat512_f64(b));
@@ -22,7 +22,7 @@ inline t_nvecf64	xft_vsplatf64(t_f64 b)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf64	xft_vsplatf64(t_f64 b)
 {
 	return (xft_vsplat256_f64(b));
@@ -30,7 +30,7 @@ inline t_nvecf64	xft_vsplatf64(t_f64 b)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf64	xft_vsplatf64(t_f64 b)
 {
 	return (xft_vsplat128_f64(b));
@@ -38,7 +38,7 @@ inline t_nvecf64	xft_vsplatf64(t_f64 b)
 
 #else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nvecf64	xft_vsplatf64(t_f64 b)
 {
 	return ((t_nvecf64){b});

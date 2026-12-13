@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_veqmask128_32(t_vu32_128 vec, t_u32 b)
 {
 	return (__builtin_ia32_ucmpd128_mask((t_vs32_128)vec,
@@ -23,7 +23,7 @@ inline t_u8	xft_veqmask128_32(t_vu32_128 vec, t_u32 b)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_veqmask128_32(t_vu32_128 vec, t_u32 b)
 {
 	return (xft_vmask128_32((t_vu32_128)(vec == xft_vsplat128_32(b))));

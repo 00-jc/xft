@@ -15,7 +15,6 @@
 static t_u8	g_rbuf[4096];
 static t_u8	g_wbuf[4096];
 
-__attribute__((__flatten__))
 static void	echo(t_fd conn)
 {
 	t_reader_ctx_tcp	rctx;

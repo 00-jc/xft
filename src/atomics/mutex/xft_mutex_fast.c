@@ -38,7 +38,7 @@ static inline bool	xft__try_lock_spin(t_mutex *__restrict__ const mutex)
 	return (false);
 }
 
-__attribute__((__nonnull__(1), __always_inline__, __used__, __flatten__))
+__attribute__((__nonnull__(1), __always_inline__, __used__))
 inline void	xft_mutex_spin(t_mutex *__restrict__ const mutex)
 {
 	t_size				iters;

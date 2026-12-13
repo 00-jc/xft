@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vu32_256	xft_vcompress256_32(t_vu32_256a vec, t_u8 mask)
 {
 	return ((t_vu32_256)__builtin_ia32_compresssi256_mask((t_vs32_256)vec,
@@ -23,7 +23,7 @@ inline t_vu32_256	xft_vcompress256_32(t_vu32_256a vec, t_u8 mask)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_vu32_256	xft_vcompress256_32(t_vu32_256a vec, t_u8 mask)
 {
 	t_vu32_256	out;

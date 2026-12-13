@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_u8	xft_vrangemask512_f64(t_vf64_512a v, t_f64 lo, t_f64 hi)
 {
 	return (xft_vmask512_64((t_vu64_512)((v >= xft_vsplat512_f64(lo))

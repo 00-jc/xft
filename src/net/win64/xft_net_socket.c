@@ -19,7 +19,7 @@
 # include <winsock2.h>
 # include <ws2tcpip.h>
 
-__attribute__((__nonnull__(3), __flatten__, __always_inline__, __used__))
+__attribute__((__nonnull__(3), __always_inline__, __used__))
 inline t_result	xft_open_socket(t_ip_family family, t_socket_type type,
 	t_fd *sock)
 {
@@ -33,7 +33,7 @@ inline t_result	xft_open_socket(t_ip_family family, t_socket_type type,
 	return ((t_result){.ok = (s != INVALID_SOCKET)});
 }
 
-__attribute__((__nonnull__(2), __flatten__))
+__attribute__((__nonnull__(2)))
 t_result	xft_bind_socket(t_fd sock, const t_ip_addr *addr,
 	t_ip_bind_opts opts)
 {
@@ -57,14 +57,14 @@ t_result	xft_bind_socket(t_fd sock, const t_ip_addr *addr,
 	return ((t_result){.ok = (bind(s, (SOCKADDR *)&sa, len) == 0)});
 }
 
-__attribute__((__flatten__, __always_inline__, __used__))
+__attribute__((__always_inline__, __used__))
 inline t_result	xft_listen_socket(t_fd sock, t_u32a backlog)
 {
 	return ((t_result){.ok = (listen((SOCKET)sock, (int)xft_tern(backlog == 0,
 					SOMAXCONN, backlog)) == 0)});
 }
 
-__attribute__((__flatten__, __always_inline__, __used__))
+__attribute__((__always_inline__, __used__))
 inline t_result	xft_close_socket(t_fd sock)
 {
 	return ((t_result){.ok = (closesocket((SOCKET)sock) == 0)});

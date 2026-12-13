@@ -14,7 +14,7 @@
 
 #if XFT_HAS_512_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nmask16	xft_veqmask16(t_nvec16 vec, t_u16 b)
 {
 	return (xft_veqmask512_16(vec, b));
@@ -22,7 +22,7 @@ inline t_nmask16	xft_veqmask16(t_nvec16 vec, t_u16 b)
 
 #elif XFT_HAS_256_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nmask16	xft_veqmask16(t_nvec16 vec, t_u16 b)
 {
 	return (xft_veqmask256_16(vec, b));
@@ -30,7 +30,7 @@ inline t_nmask16	xft_veqmask16(t_nvec16 vec, t_u16 b)
 
 #elif XFT_HAS_128_VEC
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nmask16	xft_veqmask16(t_nvec16 vec, t_u16 b)
 {
 	return (xft_veqmask128_16(vec, b));
@@ -38,7 +38,7 @@ inline t_nmask16	xft_veqmask16(t_nvec16 vec, t_u16 b)
 
 #else
 
-__attribute__((__always_inline__, __flatten__, const, __used__))
+__attribute__((__always_inline__, const, __used__))
 inline t_nmask16	xft_veqmask16(t_nvec16 vec, t_u16 b)
 {
 	const t_nvec16	z = vec ^ xft_vsplat16(b);

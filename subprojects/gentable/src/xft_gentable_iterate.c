@@ -12,7 +12,7 @@
 
 #include <xft/gentable.h>
 
-__attribute__((__always_inline__, __flatten__, __hot__))
+__attribute__((__always_inline__, __hot__))
 inline static t_nvec	gt__load(t_buffer src, t_size it, t_u64a full)
 {
 	t_u8			rem;
@@ -30,7 +30,7 @@ inline static t_nvec	gt__load(t_buffer src, t_size it, t_u64a full)
 	return (*(t_blknr)(src.mem + it));
 }
 
-__attribute__((__always_inline__, __flatten__, __hot__))
+__attribute__((__always_inline__, __hot__))
 inline static t_nvec	gt__load_at(t_buffer src, t_size it)
 {
 	return (gt__load(src, it, xft_tern(sizeof(t_nvec) <= src.size - it, 1, 0)));

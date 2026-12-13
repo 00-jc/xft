@@ -13,7 +13,7 @@
 #include <xft/atomics.h>
 #include <stdatomic.h>
 
-__attribute__((__nonnull__(1), __always_inline__, __used__, __flatten__))
+__attribute__((__nonnull__(1), __always_inline__, __used__))
 inline t_any	xft_ring_buffer_steal(t_ring_buffer *__restrict__ const rb)
 {
 	t_u32a			head;

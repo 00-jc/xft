@@ -16,7 +16,7 @@
 
 #if defined(__linux__) && !defined(XFT_REQUIRE_LIBC)
 
-__attribute__((__nonnull__(1), __flatten__))
+__attribute__((__nonnull__(1)))
 void	xft_thread_join(t_thread *__restrict__ const thread)
 {
 	t_thread_instance *__restrict__ const	instance = thread->instance;
