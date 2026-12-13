@@ -74,20 +74,28 @@ void		xft_ml_add_const_f64(t_ml_n_vec dst, t_ml_n_vec vec1, t_f64 k);
 void		xft_ml_mul_const_f32(t_ml_n_vec dst, t_ml_n_vec vec1, t_f32 k);
 void		xft_ml_mul_const_f64(t_ml_n_vec dst, t_ml_n_vec vec1, t_f64 k);
 
-t_f32		xft_ml_norm_f32(t_ml_n_vec vec);
-t_f64		xft_ml_norm_f64(t_ml_n_vec vec);
+t_f32		xft_ml_norm_f32(t_ml_n_vec vec)\
+				__attribute__((__pure__));
+t_f64		xft_ml_norm_f64(t_ml_n_vec vec)\
+				__attribute__((__pure__));
 
 void		xft_ml_normalize_f32(t_ml_n_vec dst, t_ml_n_vec vec);
 void		xft_ml_normalize_f64(t_ml_n_vec dst, t_ml_n_vec vec);
 
-t_f32		xft_ml_dot_f32(t_ml_n_vec vec1, t_ml_n_vec vec2);
-t_f64		xft_ml_dot_f64(t_ml_n_vec vec1, t_ml_n_vec vec2);
+t_f32		xft_ml_dot_f32(t_ml_n_vec vec1, t_ml_n_vec vec2)\
+				__attribute__((__pure__));
+t_f64		xft_ml_dot_f64(t_ml_n_vec vec1, t_ml_n_vec vec2)\
+				__attribute__((__pure__));
 
-t_f32		xft_ml_cossim_f32(t_ml_n_vec vec1, t_ml_n_vec vec2);
-t_f64		xft_ml_cossim_f64(t_ml_n_vec vec1, t_ml_n_vec vec2);
+t_f32		xft_ml_cossim_f32(t_ml_n_vec vec1, t_ml_n_vec vec2)\
+				__attribute__((__pure__));
+t_f64		xft_ml_cossim_f64(t_ml_n_vec vec1, t_ml_n_vec vec2)\
+				__attribute__((__pure__));
 
-t_f32		xft_ml_cossim_prenorm_f32(t_ml_n_vec vec1, t_ml_n_vec vec2);
-t_f64		xft_ml_cossim_prenorm_f64(t_ml_n_vec vec1, t_ml_n_vec vec2);
+t_f32		xft_ml_cossim_prenorm_f32(t_ml_n_vec vec1, t_ml_n_vec vec2)\
+				__attribute__((__pure__));
+t_f64		xft_ml_cossim_prenorm_f64(t_ml_n_vec vec1, t_ml_n_vec vec2)\
+				__attribute__((__pure__));
 
 void		xft_ml_padded_add_f32(t_ml_padded_vec dst, t_ml_padded_vec vec1,
 				t_ml_padded_vec vec2);
@@ -97,14 +105,18 @@ void		xft_ml_padded_add_const_f32(t_ml_padded_vec dst,
 				t_ml_padded_vec vec1, t_f32 k);
 void		xft_ml_padded_mul_const_f32(t_ml_padded_vec dst,
 				t_ml_padded_vec vec1, t_f32 k);
-t_f32		xft_ml_padded_norm_f32(t_ml_padded_vec vec);
+t_f32		xft_ml_padded_norm_f32(t_ml_padded_vec vec)\
+				__attribute__((__pure__));
 void		xft_ml_padded_normalize_f32(t_ml_padded_vec dst,
 				t_ml_padded_vec vec);
-t_f32		xft_ml_padded_dot_f32(t_ml_padded_vec vec1, t_ml_padded_vec vec2);
+t_f32		xft_ml_padded_dot_f32(t_ml_padded_vec vec1, t_ml_padded_vec vec2)\
+				__attribute__((__pure__));
 t_f32		xft_ml_padded_cossim_f32(t_ml_padded_vec vec1,
-				t_ml_padded_vec vec2);
+				t_ml_padded_vec vec2)\
+				__attribute__((__pure__));
 t_f32		xft_ml_padded_cossim_prenorm_f32(t_ml_padded_vec vec1,
-				t_ml_padded_vec vec2);
+				t_ml_padded_vec vec2)\
+				__attribute__((__pure__));
 
 void		xft_ml_padded_add_f64(t_ml_padded_vec dst, t_ml_padded_vec vec1,
 				t_ml_padded_vec vec2);
@@ -114,13 +126,17 @@ void		xft_ml_padded_add_const_f64(t_ml_padded_vec dst,
 				t_ml_padded_vec vec1, t_f64 k);
 void		xft_ml_padded_mul_const_f64(t_ml_padded_vec dst,
 				t_ml_padded_vec vec1, t_f64 k);
-t_f64		xft_ml_padded_norm_f64(t_ml_padded_vec vec);
+t_f64		xft_ml_padded_norm_f64(t_ml_padded_vec vec)\
+				__attribute__((__pure__));
 void		xft_ml_padded_normalize_f64(t_ml_padded_vec dst,
 				t_ml_padded_vec vec);
-t_f64		xft_ml_padded_dot_f64(t_ml_padded_vec vec1, t_ml_padded_vec vec2);
+t_f64		xft_ml_padded_dot_f64(t_ml_padded_vec vec1, t_ml_padded_vec vec2)\
+				__attribute__((__pure__));
 t_f64		xft_ml_padded_cossim_f64(t_ml_padded_vec vec1,
-				t_ml_padded_vec vec2);
+				t_ml_padded_vec vec2)\
+				__attribute__((__pure__));
 t_f64		xft_ml_padded_cossim_prenorm_f64(t_ml_padded_vec vec1,
-				t_ml_padded_vec vec2);
+				t_ml_padded_vec vec2)\
+				__attribute__((__pure__));
 
 #endif

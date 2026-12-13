@@ -14,6 +14,7 @@ const SRCS = [_][]const u8{
     "src/alloc/gpa/xft_gpa_realloc.c",
     "src/alloc/gpa/xft_gpa_vtable.c",
     "src/alloc/huge_matcher/xft_huge_matcher.c",
+    "src/alloc/malloc/xft_malloc_emu.c",
     "src/alloc/page_allocator/xft_palloc.c",
     "src/alloc/page_allocator/linux/xft_palloc.c",
     "src/alloc/page_allocator/win32/xft_palloc.c",
@@ -1496,6 +1497,7 @@ pub const xft_config = struct {
     benches:    bool,
     tests:      bool,
     fuzz:       bool,
+    malloc_emulation: bool,
     bootstrap:  bool = false,
     llc:        u64,
 };
@@ -1602,6 +1604,7 @@ pub fn xftModule(x: xft_ctx, v: xft_variant) *std.Build.Module {
         for (SUBPROJECT_INCLUDES) |d| mod.addIncludePath(v.owner.path(d));
     mod.addCMacro("XFT_LLC", b.fmt("{d}", .{x.cfg.llc}));
     mod.addCMacro("XFT_LLC_SIZE", b.fmt("{d}ULL", .{x.cfg.llc}));
+    if (x.cfg.malloc_emulation) mod.addCMacro("XFT_MALLOC_EMULATION", "1");
     if (v.libc) {
         mod.addCMacro("XFT_REQUIRE_LIBC", "1");
         if (!isWin32(x)) mod.addCMacro("_GNU_SOURCE", "1");
@@ -1760,6 +1763,7 @@ pub fn options(b: *std.Build) !xft_ctx {
         .benches      = b.option(bool, "benches",   "Build benchmarks")                   orelse false,
         .tests        = b.option(bool, "tests",     "Build tests")                        orelse false,
         .fuzz         = b.option(bool, "fuzz",      "Build fuzz targets")                 orelse false,
+        .malloc_emulation = b.option(bool, "malloc-emulation", "Build the xft_*_emu malloc functions") orelse false,
         .llc          = b.option(u64,  "llc",       "Last level cache size in bytes")     orelse 16777216,
     };
 
@@ -1781,6 +1785,7 @@ pub fn dependency(x: xft_ctx) xft_variant {
         .lto            = x.cfg.lto,
         .@"fast-math"   = x.cfg.fast_math,
         .llc            = x.cfg.llc,
+        .@"malloc-emulation" = x.cfg.malloc_emulation,
     });
     return .{
         .name = "xft",

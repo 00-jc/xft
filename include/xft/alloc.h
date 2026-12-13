@@ -97,6 +97,18 @@ void				xft_ts_arena_free(t_any alloc, t_buffer buf)\
 void				xft_ts_arena_destroy(t_any alloc)\
 						__attribute__((__nonnull__(1)));
 
+# ifdef XFT_MALLOC_EMULATION
+
+t_any				xft_malloc_emu(t_size size)\
+						__attribute__((__malloc__, __alloc_size__(1)));
+t_any				xft_calloc_emu(t_size n, t_size size)\
+						__attribute__((__malloc__, __alloc_size__(1, 2)));
+t_any				xft_realloc_emu(t_any ptr, t_size size)\
+						__attribute__((__alloc_size__(2)));
+void				xft_free_emu(t_any ptr);
+
+# endif
+
 t_allocator			xft_arena_allocator(t_arena *arena)\
 						__attribute__((__warn_unused_result__,\
 							__nonnull__(1), __const__));

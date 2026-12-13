@@ -1,0 +1,189 @@
+.Dd December 13, 2026
+.Dt XFT_MALLOC_EMU 3
+.Os xft
+.Sh NAME
+.Nm xft_malloc_emu ,
+.Nm xft_calloc_emu ,
+.Nm xft_realloc_emu ,
+.Nm xft_free_emu
+.Nd malloc-compatible functions over a global thread-safe allocator
+.Sh SYNOPSIS
+.In xft/alloc.h
+.Ft t_any
+.Fn xft_malloc_emu "t_size size"
+.Ft t_any
+.Fn xft_calloc_emu "t_size n" "t_size size"
+.Ft t_any
+.Fn xft_realloc_emu "t_any ptr" "t_size size"
+.Ft void
+.Fn xft_free_emu "t_any ptr"
+.Sh DESCRIPTION
+The functions and their prototypes exist only when
+.Dv XFT_MALLOC_EMULATION
+is defined, which the
+.Fl Dmalloc-emulation=true
+build option does for the library and for programs built with its
+module.
+.Pp
+These functions have the signatures of
+.Xr malloc 3 ,
+.Xr calloc 3 ,
+.Xr realloc 3
+and
+.Xr free 3 ,
+so they can be passed to libraries that take allocation callbacks without a
+context pointer.
+They allocate from a
+.Vt t_ts_gpa
+named
+.Va xft_global_gpa ,
+which the library declares but does not define.
+A program built with
+.Dv XFT_MALLOC_EMULATION
+must define it and set it with
+.Fn xft_new_ts_gpa
+before the first call:
+.Bd -literal -offset indent
+t_ts_gpa	xft_global_gpa;
+.Ed
+.Pp
+Every call locks the mutex of
+.Va xft_global_gpa
+through
+.Fn xft_ts_gpa_alloc ,
+.Fn xft_ts_gpa_realloc
+or
+.Fn xft_ts_gpa_free ,
+so the functions can be called from any thread.
+.Ss Block layout
+Each block is requested from the allocator with 16 more bytes than
+.Fa size
+and an alignment of 16.
+The first 8 bytes hold the block size the allocator returned, and the caller
+gets the address 16 bytes past the start of the block, which is aligned to 16,
+the alignment of
+.Vt max_align_t
+on the supported targets.
+.Fn xft_realloc_emu
+and
+.Fn xft_free_emu
+read the size back from 16 bytes before
+.Fa ptr
+to rebuild the
+.Vt t_buffer
+the allocator expects.
+.Pp
+The stored size is the allocator's rounded size, described in
+.Xr xft_gpa 3 ,
+not the requested one, so a block keeps its class when
+.Fn xft_gpa_realloc
+returns it unchanged on a shrink.
+.Ss Functions
+.Fn xft_malloc_emu
+allocates a block of at least
+.Fa size
+bytes.
+The contents are not initialized.
+.Pp
+.Fn xft_calloc_emu
+allocates a block of
+.Fa n
+times
+.Fa size
+bytes with
+.Fn xft_malloc_emu
+and zeroes it with
+.Fn xft_memset .
+.Pp
+.Fn xft_realloc_emu
+behaves like
+.Fn xft_malloc_emu
+when
+.Fa ptr
+is
+.Dv nullptr .
+Otherwise it passes the block to
+.Fn xft_ts_gpa_realloc ,
+which keeps the block when
+.Fa size
+plus 16 fits in it and otherwise moves it, copying the smaller of the two
+sizes.
+.Pp
+.Fn xft_free_emu
+returns the block to the allocator, and does nothing when
+.Fa ptr
+is
+.Dv nullptr .
+.Sh RETURN VALUES
+.Fn xft_malloc_emu ,
+.Fn xft_calloc_emu
+and
+.Fn xft_realloc_emu
+return a pointer aligned to 16, or
+.Dv nullptr
+if the allocation fails.
+They also return
+.Dv nullptr
+when
+.Fa size
+plus 16 overflows, and
+.Fn xft_calloc_emu
+when
+.Fa n
+times
+.Fa size
+overflows.
+A failed
+.Fn xft_realloc_emu
+leaves
+.Fa ptr
+valid.
+A
+.Fa size
+of 0 returns a pointer to a 16-byte block that must be freed.
+.Sh EXAMPLES
+Installing the functions as the allocator of a C library:
+.Bd -literal -offset indent
+t_ts_gpa	xft_global_gpa;
+
+int	main(void)
+{
+	if (!xft_new_ts_gpa(&xft_global_gpa).ok)
+		return (1);
+	ts_set_allocator(xft_malloc_emu, xft_calloc_emu,
+		xft_realloc_emu, xft_free_emu);
+	...
+	xft_ts_gpa_destroy(&xft_global_gpa);
+	return (0);
+}
+.Ed
+.Sh SEE ALSO
+.Xr xft_alloc 3 ,
+.Xr xft_gpa 3 ,
+.Xr xft 7
+.Sh CAVEATS
+A program that calls any of the functions and does not define
+.Va xft_global_gpa
+fails to link.
+Calling them before
+.Fn xft_new_ts_gpa
+or after
+.Fn xft_ts_gpa_destroy
+is undefined behavior.
+.Pp
+Passing a pointer that did not come from these functions to
+.Fn xft_realloc_emu
+or
+.Fn xft_free_emu
+is undefined behavior, as is mixing them with
+.Xr free 3
+or the
+.Fn xft_ts_gpa_*
+functions on the same block.
+.Pp
+None of the functions set
+.Va errno .
+.Pp
+Alignments above 16 are not available; use
+.Fn xft_gpa_alloc
+with an explicit alignment for those.
